@@ -21,6 +21,13 @@ const detailUrl = (a) => `/anime/${a.slug}/`;
 const latestEp = (a) => a.episodes.reduce((m, e) => (e.number > m.number ? e : m), a.episodes[0]);
 const firstEp = (a) => a.episodes.reduce((m, e) => (e.number < m.number ? e : m), a.episodes[0]);
 const posterId = (a) => latestEp(a).youtubeId;
+// Poster utama dari MyAnimeList (posterUrl hasil `npm run sync:mal`),
+// fallback thumbnail YouTube episode terbaru bila belum tersinkron / gagal dimuat.
+const posterOf = (a) => a.posterUrl || thumb(posterId(a));
+const posterImg = (a, cls = "") =>
+  `<img${cls ? ` class="${cls}"` : ""} loading="lazy" src="${esc(posterOf(a))}" alt="${esc(a.title)}" onerror="this.onerror=null;this.src='${thumb(posterId(a))}'">`;
+const aliasesOf = (a) => [...new Set([a.titleEnglish, a.titleJapanese, a.titleId, a.altTitle].filter(Boolean))]
+  .filter((t) => t !== a.title);
 const fmtDate = (d) => new Date(d + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 const jsonScript = (id, obj) => `<script type="application/json" id="${id}">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
@@ -39,10 +46,12 @@ const catalogData = ANIME.map((a) => ({
   slug: a.slug, title: a.title, altTitle: a.altTitle, type: a.type, status: a.status,
   year: a.year, season: a.season, studio: a.studio, genres: a.genres, rating: a.rating,
   channel: a.channel, subtitle: "Indonesia", youtubeId: posterId(a),
+  posterUrl: a.posterUrl || null, aliases: aliasesOf(a),
   latestEp: latestEp(a).number, updated: latestEp(a).date
 }));
 const updates = ANIME.flatMap((a) => a.episodes.map((e) => ({
-  slug: a.slug, title: a.title, type: a.type, ep: e.number, youtubeId: e.youtubeId, date: e.date
+  slug: a.slug, title: a.title, type: a.type, ep: e.number, youtubeId: e.youtubeId, date: e.date,
+  posterUrl: a.posterUrl || null
 }))).sort((x, y) => y.date.localeCompare(x.date));
 const allGenres = [...new Set(ANIME.flatMap((a) => a.genres))].sort();
 const genreCount = (g) => ANIME.filter((a) => a.genres.includes(g)).length;
@@ -71,9 +80,12 @@ function header(active) {
     ${logo()}
     <div class="topbar-right">
       <a class="icon-btn hide-mobile" href="/anime/?order=update" title="Watchlist / update terbaru" aria-label="Watchlist">🔖</a>
-      <form class="search-form" action="/search/" method="get" role="search">
-        <span class="s-icon">⌕</span><input type="search" name="s" placeholder="Cari anime..." aria-label="Cari anime">
-      </form>
+      <div class="search-wrap">
+        <form class="search-form" action="/search/" method="get" role="search">
+          <span class="s-icon">⌕</span><input type="search" name="s" id="live-search-input" placeholder="Cari anime..." aria-label="Cari anime" autocomplete="off">
+        </form>
+        <div class="live-search" id="live-search" hidden></div>
+      </div>
       <a class="icon-btn hide-mobile" href="mailto:halo@example.com" title="Email" aria-label="Email">✉</a>
       <button class="icon-btn" id="theme-toggle" title="Ganti tema" aria-label="Ganti tema">☾</button>
       <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
@@ -94,7 +106,7 @@ const COMMENTS = [
 function sidebar() {
   const trendRows = trending.slice(0, 10).map((a, i) => `
     <div class="trend-row"><span class="trend-rank">${i + 1}</span>
-      <a href="${detailUrl(a)}"><img class="trend-thumb" loading="lazy" src="${thumb(posterId(a))}" alt="${esc(a.title)}"></a>
+      <a href="${detailUrl(a)}">${posterImg(a, "trend-thumb")}</a>
       <div class="trend-info"><a class="trend-title" href="${detailUrl(a)}">${esc(a.title)}</a>
       <div class="trend-genres">Genres: ${esc(a.genres.join(", "))}</div>
       <span class="star">★ ${a.rating.toFixed(2)}</span></div></div>`).join("");
@@ -151,7 +163,7 @@ function footer() {
   </div>
   <div class="container footer-bottom">
     <span>© ${new Date().getFullYear()} ${esc(SITE.name)}. Seluruh hak cipta anime milik pemilik lisensi masing-masing.</span>
-    <span>Video diputar dari YouTube resmi Muse Indonesia &amp; Ani-One Indonesia.</span>
+    <span>Video diputar dari YouTube resmi Muse Indonesia &amp; Ani-One Indonesia. Poster &amp; judul dari MyAnimeList.</span>
   </div></footer>
   <button class="back-top" id="back-top" aria-label="Kembali ke atas">↑</button>`;
 }
@@ -185,14 +197,14 @@ ${extraScripts}
 /* kartu-kartu (render awal di server, JS mengambil alih saat interaksi) */
 function updateCard(u) {
   return `<article class="card"><a href="${epUrl(u, u.ep)}"><div class="card-poster">
-    <img loading="lazy" src="${thumb(u.youtubeId)}" alt="${esc(u.title)}">
+    <img loading="lazy" src="${esc(u.posterUrl || thumb(u.youtubeId))}" alt="${esc(u.title)}" onerror="this.onerror=null;this.src='${thumb(u.youtubeId)}'">
     <span class="badge badge-type">${esc(u.type)}</span>
     <span class="badge badge-ep">Ep ${u.ep}</span><span class="badge badge-sub">Sub</span></div>
     <h3 class="card-title center">${esc(u.title)} Episode ${u.ep}</h3></a></article>`;
 }
 function catalogCard(a) {
   return `<article class="card"><a href="${detailUrl(a)}"><div class="card-poster">
-    <img loading="lazy" src="${thumb(posterId(a))}" alt="${esc(a.title)}">
+    ${posterImg(a)}
     <span class="badge badge-status">${esc(a.status)}</span>
     <span class="badge badge-type">${esc(a.type)}</span>
     <span class="badge badge-type-dark">${esc(a.type)}</span>
@@ -201,7 +213,7 @@ function catalogCard(a) {
 }
 function railCard(a, rank) {
   return `<article class="card"><a href="${detailUrl(a)}"><div class="card-poster">
-    <img loading="lazy" src="${thumb(posterId(a))}" alt="${esc(a.title)}">
+    ${posterImg(a)}
     ${rank ? `<span class="badge badge-rank">#${rank}</span>` : ""}
     <span class="badge badge-type">${esc(a.type)}</span>
     <span class="badge badge-score">★ ${a.rating.toFixed(1)}</span></div>
@@ -222,9 +234,9 @@ const episodesScript = (a, current) => jsonScript("episodes-data", { slug: a.slu
 /* ---------------- homepage ---------------- */
 function homePage() {
   const slides = heroList.map((a, i) => `<section class="hero-slide${i === 0 ? " active" : ""}">
-    <img class="hero-backdrop" src="${thumb(posterId(a))}" alt="">
+    <img class="hero-backdrop" src="${esc(posterOf(a))}" alt="" onerror="this.onerror=null;this.src='${thumb(posterId(a))}'">
     <div class="hero-in">
-      <a href="${detailUrl(a)}"><img class="hero-poster" src="${thumb(posterId(a))}" alt="${esc(a.title)}"></a>
+      <a href="${detailUrl(a)}">${posterImg(a, "hero-poster")}</a>
       <div class="hero-text">
         <h2 class="hero-title"><a href="${detailUrl(a)}">${esc(a.title)}</a><span class="year-badge">${a.year}</span></h2>
         <p class="hero-genres">${a.genres.map((g) => `<a href="/genre/${genreSlug(g)}/">${esc(g)}</a>`).join(" · ")}</p>
@@ -311,20 +323,22 @@ function listModePage() {
 /* ---------------- detail & episode ---------------- */
 function detailPage(a) {
   const first = firstEp(a), latest = latestEp(a);
+  const altTitles = aliasesOf(a);
   const rows = [
-    ["Judul Alternatif", a.altTitle], ["Status", a.status], ["Tipe", a.type],
+    ["Judul Alternatif", altTitles.length ? altTitles.join(" · ") : "—"], ["Status", a.status], ["Tipe", a.type],
     ["Musim", `${a.season} ${a.year}`], ["Tahun", a.year], ["Studio", a.studio],
     ["Sumber", a.source], ["Durasi", a.duration],
     ["Total Episode", a.totalEpisodes ?? "?"], ["Episode Tersedia", a.episodes.length],
     ["Subtitle", "Indonesia"], ["Rating", `${a.rating.toFixed(2)} / 10`], ["Skor", a.rating.toFixed(2)],
     ["Tayang", a.scheduleDay ? `${a.scheduleDay} ${a.scheduleTime} WIB` : "—"],
     ["Update Terakhir", fmtDate(latest.date)], ["Channel Sumber", a.channel]
-  ].map(([k, v]) => `<div class="info-row"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  ].map(([k, v]) => `<div class="info-row"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")
+    + (a.malUrl ? `<div class="info-row"><dt>MyAnimeList</dt><dd><a href="${esc(a.malUrl)}" target="_blank" rel="noopener">Lihat di MAL ↗</a></dd></div>` : "");
   const main = `
-  <div class="detail-banner"><img src="${thumb(posterId(a))}" alt=""></div>
+  <div class="detail-banner"><img src="${esc(posterOf(a))}" alt="" onerror="this.onerror=null;this.src='${thumb(posterId(a))}'"></div>
   <div class="detail-head">
     <div class="detail-poster-wrap">
-      <div class="detail-poster"><img src="${thumb(posterId(a))}" alt="${esc(a.title)}">
+      <div class="detail-poster">${posterImg(a)}
         <span class="badge badge-type-green">${esc(a.type)}</span>
         <span class="badge badge-status-dark">${esc(a.status)}</span></div>
       <div class="poster-actions">
@@ -379,7 +393,7 @@ function episodePage(a, e) {
   </div>
   <div class="note-box">Catatan: video diputar melalui embed resmi YouTube ${esc(a.channel)}. Jika player tidak dapat dimuat (pembatasan wilayah/lisensi), gunakan tombol “Tonton di YouTube” di atas.</div>
   <div class="mini-anime">
-    <a href="${detailUrl(a)}"><img src="${thumb(posterId(a))}" alt="${esc(a.title)}"></a>
+    <a href="${detailUrl(a)}">${posterImg(a)}</a>
     <div><h3><a href="${detailUrl(a)}">${esc(a.title)}</a></h3>
       <div class="genre-pills" style="margin:0">${a.genres.map((g) => `<a class="pill" href="/genre/${genreSlug(g)}/">${esc(g)}</a>`).join("")}</div>
       <p>${esc(a.synopsis)}</p></div>
@@ -392,7 +406,7 @@ function episodePage(a, e) {
 const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
 function scheduleCard(a) {
   return `<article class="card"><a href="${detailUrl(a)}"><div class="card-poster">
-    <img loading="lazy" src="${thumb(posterId(a))}" alt="${esc(a.title)}">
+    ${posterImg(a)}
     <span class="badge badge-time">${esc(a.scheduleTime || "--:--")} WIB</span></div>
     <h3 class="card-title">${esc(a.title)}</h3></a></article>`;
 }
@@ -449,7 +463,7 @@ const STATIC_PAGES = {
     <h2>Permintaan penghapusan</h2><p>Jika Anda adalah pemilik hak cipta atau wakilnya dan menemukan tautan/embed yang menurut Anda melanggar, kirimkan pemberitahuan ke <a href="mailto:halo@example.com">halo@example.com</a> berisi identitas Anda, karya yang dilanggar, dan URL halaman terkait. Kami akan meninjau dan menghapus tautan tersebut secepatnya.</p>`],
   "/privacy-policy/": ["Privacy Policy", `<p>Halaman ini menjelaskan data yang diproses saat Anda menggunakan ${esc(SITE.name)}.</p>
     <h2>Data yang kami simpan</h2><p>Situs ini statis dan tidak memiliki akun pengguna. Preferensi tema dan bookmark disimpan lokal di browser Anda (localStorage) dan tidak dikirim ke server kami.</p>
-    <h2>Layanan pihak ketiga</h2><p>Player episode dimuat dari YouTube (youtube-nocookie.com) hanya setelah Anda menekan tombol putar. Penggunaan player tersebut tunduk pada kebijakan privasi Google/YouTube. Thumbnail poster dimuat dari server gambar YouTube.</p>
+    <h2>Layanan pihak ketiga</h2><p>Player episode dimuat dari YouTube (youtube-nocookie.com) hanya setelah Anda menekan tombol putar. Penggunaan player tersebut tunduk pada kebijakan privasi Google/YouTube. Poster dimuat dari MyAnimeList (cdn.myanimelist.net) dengan cadangan thumbnail YouTube.</p>
     <h2>Kontak</h2><p>Pertanyaan seputar privasi: <a href="mailto:halo@example.com">halo@example.com</a>.</p>`],
   "/terms/": ["Terms of Service", `<p>Dengan menggunakan ${esc(SITE.name)}, Anda menyetujui ketentuan berikut.</p>
     <h2>Layanan</h2><p>${esc(SITE.name)} adalah katalog tautan/embed menuju video di kanal YouTube resmi Muse Indonesia dan Ani-One Indonesia. Kami tidak menyediakan unduhan dan tidak menjamin ketersediaan episode tertentu.</p>
@@ -472,6 +486,15 @@ mkdirSync(join(dist, "assets"), { recursive: true });
 cpSync(join(root, "src/styles.css"), join(dist, "assets/styles.css"));
 cpSync(join(root, "src/app.js"), join(dist, "assets/app.js"));
 cpSync(join(root, "src/favicon.svg"), join(dist, "favicon.svg"));
+
+// Indeks live search (di-fetch lazy oleh header search & halaman pencarian).
+const searchIndex = ANIME.map((a) => ({
+  slug: a.slug, title: a.title, aliases: aliasesOf(a),
+  poster: posterOf(a), fallback: thumb(posterId(a)),
+  type: a.type, year: a.year, status: a.status, genres: a.genres,
+  rating: a.rating, channel: a.channel
+}));
+writeFileSync(join(dist, "assets/search-index.json"), JSON.stringify(searchIndex));
 
 writePage("/", homePage());
 writePage("/anime/", catalogPage());

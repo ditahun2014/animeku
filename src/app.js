@@ -5,6 +5,10 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const thumb = (id) => "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  // Poster utama dari MyAnimeList (posterUrl), fallback thumbnail YouTube.
+  const posterSrc = (a) => a.posterUrl || a.poster || thumb(a.youtubeId);
+  const posterImg = (a, cls) => '<img' + (cls ? ' class="' + cls + '"' : "") + ' loading="lazy" src="' + esc(posterSrc(a)) +
+    '" alt="' + esc(a.title) + '" onerror="this.onerror=null;this.src=\'' + (a.fallback || thumb(a.youtubeId)) + '\'">';
   const pad2 = (n) => String(n).padStart(2, "0");
   const epUrl = (a, n) => "/" + a.slug + "-" + pad2(n) + "-subtitle-indonesia/";
   const readJSON = (id) => { const el = document.getElementById(id); try { return el ? JSON.parse(el.textContent) : null; } catch (e) { return null; } };
@@ -65,7 +69,7 @@
   /* ---------- Kartu (dipakai grid dinamis) ---------- */
   function updateCard(u) {
     return '<article class="card"><a href="' + epUrl(u, u.ep) + '"><div class="card-poster">' +
-      '<img loading="lazy" src="' + thumb(u.youtubeId) + '" alt="' + esc(u.title) + '">' +
+      posterImg(u) +
       '<span class="badge badge-type">' + esc(u.type) + '</span>' +
       '<span class="badge badge-ep">Ep ' + u.ep + '</span>' +
       '<span class="badge badge-sub">Sub</span></div>' +
@@ -73,7 +77,7 @@
   }
   function catalogCard(a) {
     return '<article class="card"><a href="/anime/' + a.slug + '/"><div class="card-poster">' +
-      '<img loading="lazy" src="' + thumb(a.youtubeId) + '" alt="' + esc(a.title) + '">' +
+      posterImg(a) +
       '<span class="badge badge-status">' + esc(a.status) + '</span>' +
       '<span class="badge badge-type">' + esc(a.type) + '</span>' +
       '<span class="badge badge-type-dark">' + esc(a.type) + '</span>' +
@@ -105,6 +109,94 @@
   const updates = readJSON("updates-data");
   const updGrid = $("#updates-grid");
   if (updates && updGrid) paginate({ grid: updGrid, items: updates.slice(), perPage: 15, render: updateCard, infoEl: $("#updates-info"), nextEl: $("#updates-next"), prevEl: $("#updates-prev") });
+
+
+  /* ---------- Pencarian: matcher bersama (live search & halaman /search/) ---------- */
+  const normText = (s) => String(s == null ? "" : s).toLowerCase()
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9']+/g, " ").replace(/\s+/g, " ").trim();
+  // Skor satu field terhadap query: persis > diawali > kata diawali > mengandung.
+  function fieldScore(field, q) {
+    const f = normText(field);
+    if (!f || !q) return 0;
+    if (f === q) return 100;
+    if (f.startsWith(q)) return 80;
+    if (f.split(" ").some((w) => w.startsWith(q))) return 60;
+    if (f.includes(q)) return 40;
+    return 0;
+  }
+  // Cocokkan judul default MAL + semua alias (Inggris/Jepang/Indonesia) + genre + channel.
+  function matchAnime(items, query) {
+    const q = normText(query);
+    if (!q) return [];
+    return items.map((a) => {
+      let score = fieldScore(a.title, q) * 3;
+      (a.aliases || []).forEach((alias) => { score = Math.max(score, fieldScore(alias, q) * 2); });
+      (a.genres || []).forEach((g) => { score = Math.max(score, fieldScore(g, q)); });
+      score = Math.max(score, fieldScore(a.channel, q));
+      return { a, score };
+    }).filter((x) => x.score > 0)
+      .sort((x, y) => y.score - x.score || (y.a.rating || 0) - (x.a.rating || 0))
+      .map((x) => x.a);
+  }
+
+  /* ---------- Live search di header ---------- */
+  const liveInput = $("#live-search-input"), liveBox = $("#live-search");
+  if (liveInput && liveBox) {
+    let indexPromise = null, results = [], activeIdx = -1, debounce = null;
+    const loadIndex = () => {
+      if (!indexPromise)
+        indexPromise = fetch("/assets/search-index.json").then((r) => r.json()).catch(() => []);
+      return indexPromise;
+    };
+    const closeBox = () => { liveBox.hidden = true; activeIdx = -1; };
+    function renderBox(q, state) {
+      if (state === "loading") {
+        liveBox.innerHTML = '<div class="live-empty">Mencari…</div>';
+      } else if (!results.length) {
+        liveBox.innerHTML = '<div class="live-empty">Anime tidak ditemukan</div>';
+      } else {
+        liveBox.innerHTML = results.map((a, i) =>
+          '<a class="live-item' + (i === activeIdx ? " active" : "") + '" href="/anime/' + a.slug + '/">' +
+          posterImg(a, "live-thumb") +
+          '<span class="live-info"><span class="live-title">' + esc(a.title) + "</span>" +
+          '<span class="live-meta">' + esc(a.type) + " · " + a.year + " · " + esc(a.status) +
+          ' · <span class="star">★ ' + Number(a.rating).toFixed(2) + "</span></span>" +
+          '<span class="live-genres">' + esc((a.genres || []).join(", ")) + "</span></span></a>").join("") +
+          '<a class="live-footer" href="/search/?s=' + encodeURIComponent(q) + '">Lihat semua hasil untuk “' + esc(q) + "”</a>";
+      }
+      liveBox.hidden = false;
+    }
+    async function runLive() {
+      const q = liveInput.value.trim();
+      if (q.length < 1) { closeBox(); return; }
+      renderBox(q, "loading");
+      const index = await loadIndex();
+      if (liveInput.value.trim() !== q) return; // query sudah berubah
+      results = matchAnime(index, q).slice(0, 8);
+      activeIdx = -1;
+      renderBox(q);
+    }
+    liveInput.addEventListener("focus", () => { loadIndex(); if (liveInput.value.trim()) runLive(); });
+    liveInput.addEventListener("input", () => { clearTimeout(debounce); debounce = setTimeout(runLive, 120); });
+    liveInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeBox(); return; }
+      if (liveBox.hidden || !results.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIdx = e.key === "ArrowDown"
+          ? Math.min(activeIdx + 1, results.length - 1)
+          : Math.max(activeIdx - 1, -1);
+        renderBox(liveInput.value.trim());
+      } else if (e.key === "Enter" && activeIdx >= 0) {
+        e.preventDefault();
+        location.href = "/anime/" + results[activeIdx].slug + "/";
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!liveBox.contains(e.target) && e.target !== liveInput) closeBox();
+    });
+  }
 
   /* ---------- Katalog /anime/ dengan filter ---------- */
   const catalog = readJSON("catalog-data");
@@ -169,17 +261,32 @@
   const searchData = readJSON("search-data");
   const searchGrid = $("#search-grid");
   if (searchData && searchGrid) {
-    const q = (new URLSearchParams(location.search).get("s") || "").trim();
     const input = $("#search-input");
-    if (input) input.value = q;
-    const ql = q.toLowerCase();
-    const results = q ? searchData.filter((a) =>
-      a.title.toLowerCase().includes(ql) || (a.altTitle || "").toLowerCase().includes(ql) ||
-      a.genres.some((g) => g.toLowerCase().includes(ql)) || a.channel.toLowerCase().includes(ql)) : [];
     const h = $("#search-title"), c = $("#search-count");
-    if (h) h.textContent = q ? 'Hasil pencarian untuk "' + q + '"' : "Pencarian Anime";
-    if (c) c.textContent = q ? results.length + " anime ditemukan" : "Ketik judul anime yang ingin kamu cari.";
-    paginate({ grid: searchGrid, items: results, perPage: 24, render: catalogCard, infoEl: $("#search-info"), nextEl: $("#search-next"), prevEl: $("#search-prev"), emptyText: "Tidak ada hasil untuk pencarian ini. Coba kata kunci lain." });
+    const pager = paginate({ grid: searchGrid, items: [], perPage: 24, render: catalogCard, infoEl: $("#search-info"), nextEl: $("#search-next"), prevEl: $("#search-prev"), emptyText: "Anime tidak ditemukan. Coba kata kunci lain." });
+    function applySearch(q, pushUrl) {
+      q = (q || "").trim();
+      const results = q ? matchAnime(searchData, q) : [];
+      if (h) h.textContent = q ? 'Hasil pencarian untuk "' + q + '"' : "Pencarian Anime";
+      if (c) c.textContent = q ? results.length + " anime ditemukan" : "Ketik judul anime yang ingin kamu cari.";
+      pager.reset(results);
+      if (pushUrl) {
+        const url = q ? "/search/?s=" + encodeURIComponent(q) : "/search/";
+        try { history.replaceState(null, "", url); } catch (e) {}
+      }
+    }
+    const initialQ = (new URLSearchParams(location.search).get("s") || "").trim();
+    if (input) {
+      input.value = initialQ;
+      let timer = null;
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => applySearch(input.value, true), 120);
+      });
+      const form = input.closest("form");
+      if (form) form.addEventListener("submit", (e) => { e.preventDefault(); applySearch(input.value, true); });
+    }
+    applySearch(initialQ, false);
   }
 
   /* ---------- Sidebar trending tabs ---------- */
@@ -195,7 +302,7 @@
       const list = sidebarData.slice().sort(modes[mode] || modes.weekly).slice(0, 10);
       trendList.innerHTML = list.map((a, i) =>
         '<div class="trend-row"><span class="trend-rank">' + (i + 1) + '</span>' +
-        '<a href="/anime/' + a.slug + '/"><img class="trend-thumb" loading="lazy" src="' + thumb(a.youtubeId) + '" alt="' + esc(a.title) + '"></a>' +
+        '<a href="/anime/' + a.slug + '/">' + posterImg(a, "trend-thumb") + "</a>" +
         '<div class="trend-info"><a class="trend-title" href="/anime/' + a.slug + '/">' + esc(a.title) + '</a>' +
         '<div class="trend-genres">Genres: ' + esc(a.genres.join(", ")) + '</div>' +
         '<span class="star">★ ' + Number(a.rating).toFixed(2) + "</span></div></div>").join("");

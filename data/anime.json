@@ -1,1 +1,807 @@
-{"_catatan":"Data katalog AnimeKu. Edit file ini untuk menambah/mengubah anime, lalu jalankan `npm run build`. rating adalah angka contoh yang bebas diganti. youtubeId adalah ID video episode dari kanal YouTube resmi Muse Indonesia / Ani-One Indonesia (bagian setelah watch?v=).","anime":[{"altTitle":"Firefly Wedding","channel":"Muse Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-11","number":1,"title":"Episode 01","youtubeId":"_2yNEf96QJM"}],"genres":["Drama","Romance","Sejarah","Seinen"],"rating":8.42,"scheduleDay":"Jumat","scheduleTime":"23:00","season":"Fall","slug":"pernikahan-kunang-kunang","source":"Manga","status":"Ongoing","studio":"David Production","synopsis":"Di era Meiji, seorang gadis bangsawan yang hidupnya terancam penyakit mematikan bertemu pembunuh bayaran yang justru ditugaskan menghabisinya. Demi bertahan hidup, ia menawarkan pernikahan sebagai imbalan perlindungan. Hubungan yang dimulai dari kesepakatan dingin perlahan berubah jadi ikatan yang rumit dan menegangkan.","title":"Pernikahan Kunang-kunang","totalEpisodes":null,"type":"TV","year":2026},{"altTitle":"Ansatsu Kyoushitsu","channel":"Muse Indonesia","duration":"23 menit","episodes":[{"date":"2026-11-20","number":1,"title":"Episode 01","youtubeId":"42GyotXkwxY"}],"genres":["Action","Comedy","School","Shounen"],"rating":8.36,"scheduleDay":null,"scheduleTime":null,"season":"Winter","slug":"assassination-classroom","source":"Manga","status":"Completed","studio":"Lerche","synopsis":"Kelas 3-E mendapat guru baru berupa makhluk gurita super cepat yang mengancam akan menghancurkan Bumi dalam setahun. Para murid diberi tugas membunuhnya sebelum tenggat, tetapi sang guru justru mengajar dengan sepenuh hati. Di antara upaya pembunuhan yang gagal, kelas buangan ini perlahan menemukan harga dirinya.","title":"Assassination Classroom","totalEpisodes":22,"type":"TV","year":2015},{"altTitle":"Sekai Saikyou no Kouei","channel":"Muse Indonesia","duration":"24 menit","episodes":[{"date":"2026-11-18","number":1,"title":"Episode 01","youtubeId":"2C4i30dG_rY"}],"genres":["Action","Adventure","Fantasy","Isekai"],"rating":7.18,"scheduleDay":null,"scheduleTime":null,"season":"Summer","slug":"garda-belakang-terkuat-di-dunia","source":"Light Novel","status":"Completed","studio":"Maho Film","synopsis":"Seorang pegawai kantoran yang tewas karena kecelakaan terlahir kembali di dunia labirin dengan pekerjaan yang tidak pernah ia dengar: garda belakang. Bukannya lemah, peran pendukung itu ternyata menyimpan kemampuan luar biasa untuk memperkuat party-nya. Bersama rekan-rekan barunya, ia menaklukkan labirin selangkah demi selangkah.","title":"Garda Belakang Terkuat di Dunia","totalEpisodes":12,"type":"TV","year":2024},{"altTitle":"Black Torch","channel":"Muse Indonesia","duration":"24 menit","episodes":[{"date":"2026-11-15","number":1,"title":"Episode 01","youtubeId":"3VyQecb0KUg"}],"genres":["Action","Fantasy","Shounen","Supernatural"],"rating":7.54,"scheduleDay":null,"scheduleTime":null,"season":"Summer","slug":"black-torch","source":"Manga","status":"Completed","studio":"100studio","synopsis":"Jirou Azuma, keturunan ninja yang bisa berbicara dengan hewan, menyelamatkan kucing hitam misterius yang ternyata roh legendaris bernama Ragou. Pertemuan itu menyeretnya ke perang tersembunyi antara manusia dan mononoke. Dengan kekuatan baru yang berbahaya, Jirou harus belajar mengendalikan api hitam dalam dirinya.","title":"BLACK TORCH","totalEpisodes":12,"type":"TV","year":2026},{"altTitle":"One Punch Man","channel":"Muse Indonesia","duration":"24 menit","episodes":[{"date":"2026-11-10","number":1,"title":"Episode 01","youtubeId":"0gzK6Zs1zvA"}],"genres":["Action","Comedy","Parody","Super Power"],"rating":8.71,"scheduleDay":null,"scheduleTime":null,"season":"Fall","slug":"one-punch-man","source":"Manga","status":"Completed","studio":"Madhouse","synopsis":"Saitama berlatih begitu keras sampai rambutnya rontok dan ia bisa mengalahkan monster apa pun hanya dengan satu pukulan. Masalahnya, kemenangan yang terlalu mudah membuatnya bosan setengah mati. Ia pun bergabung dengan Asosiasi Pahlawan berharap menemukan lawan yang sepadan.","title":"One Punch Man","totalEpisodes":12,"type":"TV","year":2015},{"altTitle":"Kemono Jihen","channel":"Muse Indonesia","duration":"24 menit","episodes":[{"date":"2026-11-08","number":1,"title":"Episode 01","youtubeId":"bu634LsPyt8"}],"genres":["Action","Mystery","Shounen","Supernatural"],"rating":7.72,"scheduleDay":null,"scheduleTime":null,"season":"Winter","slug":"kemono-jihen","source":"Manga","status":"Completed","studio":"Ajia-do","synopsis":"Detektif Inugami menyelidiki kematian ternak misterius di sebuah desa dan bertemu Kabane, bocah pendiam yang dijauhi warga. Kabane ternyata setengah ghoul dengan kemampuan regenerasi luar biasa. Ia diajak ke Tokyo untuk bekerja di agensi yang menangani kasus-kasus kemono sambil mencari orang tuanya.","title":"Kemono Jihen","totalEpisodes":12,"type":"TV","year":2021},{"altTitle":"Tokyo Revengers","channel":"Muse Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-12","number":17,"title":"Episode 17","youtubeId":"YeZ4H5hUgPw"}],"genres":["Action","Drama","School","Shounen"],"rating":8.02,"scheduleDay":"Sabtu","scheduleTime":"21:00","season":"Spring","slug":"tokyo-revengers","source":"Manga","status":"Ongoing","studio":"Liden Films","synopsis":"Takemichi yang hidupnya gagal total tiba-tiba kembali ke masa SMP, tepat sebelum geng Tokyo Manji mengubah hidup orang-orang terdekatnya. Dengan ingatan masa depan, ia bertekad mengubah takdir dan menyelamatkan mantan pacarnya. Setiap lompatan waktu membawa konsekuensi yang tidak terduga.","title":"Tokyo Revengers","totalEpisodes":24,"type":"TV","year":2021},{"altTitle":"Doraemon","channel":"Muse Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-13","number":180,"title":"Episode 180","youtubeId":"ChFLNcMYf6s"}],"genres":["Adventure","Comedy","Kids","Sci-Fi"],"rating":8.15,"scheduleDay":"Minggu","scheduleTime":"08:00","season":"Spring","slug":"doraemon","source":"Manga","status":"Ongoing","studio":"Shin-Ei Animation","synopsis":"Robot kucing dari abad ke-22 datang untuk membantu Nobita, bocah pemalas yang selalu sial. Dengan kantong ajaib berisi alat-alat masa depan, keseharian mereka berubah jadi petualangan kocak. Namun setiap alat canggih selalu datang dengan masalah baru yang harus dibereskan.","title":"Doraemon","totalEpisodes":null,"type":"TV","year":2005},{"altTitle":"Gensou Suikoden","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-14","number":9,"title":"Episode 9","youtubeId":"bcEFf93jXGQ"}],"genres":["Action","Adventure","Drama","Fantasy"],"rating":7.88,"scheduleDay":"Senin","scheduleTime":"22:30","season":"Fall","slug":"suikoden-the-anime","source":"Game","status":"Ongoing","studio":"—","synopsis":"Di tengah konflik antara kekaisaran dan pasukan pembebasan, seorang pemuda terpaksa meninggalkan kehidupan tenangnya dan memikul beban takdir 108 Bintang. Ia mengumpulkan rekan-rekan dari berbagai latar untuk melawan tirani. Setiap pertempuran menguji kesetiaan dan pengorbanan para pejuang muda ini.","title":"Suikoden: The Anime","totalEpisodes":null,"type":"TV","year":2026},{"altTitle":"Tensei Kizoku Kantei Skill de Nariagaru Season 3","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-15","number":35,"title":"Episode 35","youtubeId":"Yw7984uNxqQ"}],"genres":["Action","Fantasy","Isekai","Reincarnation"],"rating":7.65,"scheduleDay":"Selasa","scheduleTime":"23:00","season":"Fall","slug":"reinkarnasi-menjadi-aristokrat-musim-3","source":"Light Novel","status":"Ongoing","studio":"compTown","synopsis":"Ars Louvent terlahir kembali sebagai bangsawan kecil dengan kemampuan menilai bakat seseorang hanya dengan melihatnya. Ia merekrut orang-orang berbakat yang terabaikan dan membangun wilayahnya jadi kekuatan yang diperhitungkan. Di musim ketiga, perebutan kekuasaan kekaisaran makin memanas dan Ars harus memilih langkah dengan cermat.","title":"Reinkarnasi Menjadi Aristokrat Musim 3","totalEpisodes":null,"type":"TV","year":2026},{"altTitle":"Tensei Goblin dakedo Shitsumon Aru?","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-10","number":9,"title":"Episode 9","youtubeId":"iR-49APN7gg"}],"genres":["Action","Adventure","Fantasy","Isekai","Reincarnation"],"rating":7.21,"scheduleDay":"Rabu","scheduleTime":"22:00","season":"Fall","slug":"mau-tahu-lika-liku-reinkarnasi-goblin","source":"Manga","status":"Ongoing","studio":"—","synopsis":"Seorang pria terbangun sebagai goblin lemah di dunia fantasi yang kejam, tempat monster rendahan hanya jadi mangsa. Dengan akal dan keberanian, ia berlatih, berevolusi, dan membangun kelompoknya sendiri. Perjalanan goblin kecil ini membuktikan bahwa yang lemah pun bisa mengubah nasibnya.","title":"Mau Tahu Lika-liku Reinkarnasi Goblin?","totalEpisodes":null,"type":"TV","year":2026},{"altTitle":"Haikyuu!! To the Top","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-11-25","number":6,"title":"Episode 6","youtubeId":"cGRhgM6Oz4k"}],"genres":["Comedy","Drama","School","Sports"],"rating":8.78,"scheduleDay":null,"scheduleTime":null,"season":"Winter","slug":"haikyu-season-4","source":"Manga","status":"Completed","studio":"Production I.G","synopsis":"Setelah lolos ke turnamen nasional, tim voli Karasuno berlatih lebih keras dari sebelumnya. Hinata dan Kageyama mengikuti kamp pelatihan terpisah dan pulang membawa pelajaran baru. Di panggung nasional, mereka harus membuktikan bahwa burung gagak yang dulu jatuh kini siap terbang lagi.","title":"Haikyu!! Season 4","totalEpisodes":25,"type":"TV","year":2020},{"altTitle":"Kidou Senshi Gundam 00","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-08","number":24,"title":"Episode 24","youtubeId":"M9ZGr6Iw9W8"}],"genres":["Action","Drama","Mecha","Sci-Fi"],"rating":8.05,"scheduleDay":null,"scheduleTime":null,"season":"Fall","slug":"mobile-suit-gundam-00","source":"Original","status":"Completed","studio":"Sunrise","synopsis":"Di abad ke-24, dunia terpecah oleh perebutan energi surya dan konflik bersenjata yang tak kunjung usai. Organisasi misterius Celestial Being muncul dengan empat Gundam untuk memberantas perang dengan cara berperang. Para pilot muda di baliknya menyimpan luka masa lalu yang dalam.","title":"Mobile Suit Gundam 00","totalEpisodes":25,"type":"TV","year":2007},{"altTitle":"Bleach: Sennen Kessen-hen - Kashin-tan","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-14","number":41,"title":"Episode 41","youtubeId":"AM_6u4HRgC4"}],"genres":["Action","Adventure","Shounen","Supernatural"],"rating":8.94,"scheduleDay":"Kamis","scheduleTime":"23:30","season":"Fall","slug":"bleach-thousand-year-blood-war-the-calamity","source":"Manga","status":"Ongoing","studio":"Pierrot Films","synopsis":"Perang seribu tahun antara Shinigami dan Quincy mencapai titik paling genting ketika Raja Roh terancam dan tiga dunia berada di ambang kehancuran. Ichigo dan para kapten Gotei 13 bertarung habis-habisan melawan pasukan Yhwach. Setiap bankai dan pengorbanan menentukan nasib Soul Society.","title":"BLEACH: Thousand-Year Blood War - The Calamity","totalEpisodes":null,"type":"TV","year":2026},{"altTitle":"Shokugeki no Souma: Shin no Sara","channel":"Ani-One Indonesia","duration":"23 menit","episodes":[{"date":"2026-12-09","number":11,"title":"Episode 11","youtubeId":"4QtVpENSuJY"}],"genres":["Comedy","Ecchi","School","Shounen"],"rating":7.96,"scheduleDay":null,"scheduleTime":null,"season":"Fall","slug":"food-wars-shokugeki-no-soma-the-fourth-plate","source":"Manga","status":"Completed","studio":"J.C.Staff","synopsis":"Soma dan kawan-kawannya menghadapi ujian kelulusan sekaligus perlawanan terakhir terhadap rezim Central di Akademi Totsuki. Pertandingan masak shokugeki demi shokugeki menentukan masa depan sekolah kuliner paling elite di Jepang. Soma harus membuktikan masakan kedai rakyat pun bisa mengguncang dunia fine dining.","title":"Food Wars! Shokugeki no Soma the Fourth Plate","totalEpisodes":12,"type":"TV","year":2019},{"altTitle":"Gintama'","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-11","number":80,"title":"Episode 80","youtubeId":"nciyD9pAfIM"}],"genres":["Action","Comedy","Parody","Sci-Fi","Shounen"],"rating":9.02,"scheduleDay":null,"scheduleTime":null,"season":"Spring","slug":"gintama-season-2","source":"Manga","status":"Completed","studio":"Sunrise","synopsis":"Di Edo yang dikuasai alien Amanto, samurai pengangguran Gintoki menjalankan usaha serabutan Yorozuya bersama Shinpachi dan Kagura. Pekerjaan apa pun mereka terima, dari mencari kucing sampai menghadapi organisasi kriminal. Di balik kekonyolannya, trio ini selalu berdiri membela orang-orang yang mereka sayangi.","title":"Gintama Season 2","totalEpisodes":51,"type":"TV","year":2011},{"altTitle":"Yuru Camp Season 3","channel":"Ani-One Indonesia","duration":"23 menit","episodes":[{"date":"2026-12-07","number":12,"title":"Episode 12","youtubeId":"ZSCAt1cntLg"}],"genres":["Comedy","Iyashikei","Slice of Life"],"rating":8.24,"scheduleDay":null,"scheduleTime":null,"season":"Spring","slug":"laid-back-camp-season-3","source":"Manga","status":"Completed","studio":"Eight Bit","synopsis":"Rin, Nadeshiko, dan teman-teman klub outdoor kembali berkemah menikmati alam Jepang yang menenangkan. Dari memasak di tepi danau sampai menatap Gunung Fuji, setiap perjalanan sederhana terasa hangat. Anime santai ini adalah obat penat terbaik setelah hari yang panjang.","title":"LAID-BACK CAMP Season 3","totalEpisodes":12,"type":"TV","year":2024},{"altTitle":"Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-11-28","number":1,"title":"Episode 1","youtubeId":"998x3MGkonc"}],"genres":["Adventure","Drama","Fantasy","Isekai"],"rating":7.44,"scheduleDay":null,"scheduleTime":null,"season":"Winter","slug":"the-weakest-tamer-began-a-journey-to-pick-up-trash","source":"Light Novel","status":"Completed","studio":"Studio Massket","synopsis":"Ivy terlahir dengan skill penjinak bintang nol dan diusir dari desanya karena dianggap pembawa sial. Dalam pelarian, ia berteman dengan slime kecil bernama Sora dan bertahan hidup dari memungut sampah. Perjalanan gadis kecil ini dipenuhi kehangatan orang-orang baik yang ia temui di jalan.","title":"The Weakest Tamer Began a Journey to Pick Up Trash","totalEpisodes":12,"type":"TV","year":2024},{"altTitle":"Hotel Inhumans Season 2","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-12","number":24,"title":"Episode 24","youtubeId":"mSDXc9hU43k"}],"genres":["Action","Drama","Seinen"],"rating":7.31,"scheduleDay":"Jumat","scheduleTime":"21:30","season":"Fall","slug":"hotel-inhumans-season-2","source":"Manga","status":"Ongoing","studio":"Bridge","synopsis":"Hotel Inhumans adalah penginapan eksklusif yang hanya melayani tamu dari dunia bawah: para pembunuh bayaran. Dua concierge-nya memenuhi permintaan apa pun, dari senjata sampai penghilangan jejak, dengan pelayanan kelas satu. Di musim kedua, tamu-tamu baru membawa permintaan yang makin berbahaya.","title":"HOTEL INHUMANS Season 2","totalEpisodes":null,"type":"TV","year":2026},{"altTitle":"Tetsuryou! Meet with Tetsudou Musume","channel":"Ani-One Indonesia","duration":"24 menit","episodes":[{"date":"2026-12-15","number":10,"title":"Episode 10","youtubeId":"K2qI7teYXkY"}],"genres":["Comedy","School","Slice of Life"],"rating":6.98,"scheduleDay":"Senin","scheduleTime":"20:30","season":"Fall","slug":"tetsuryo-bertemu-dengan-gadis-kereta-api","source":"Original","status":"Ongoing","studio":"—","synopsis":"Sekelompok gadis penggemar kereta api berkumpul dalam klub yang sama dan berbagi kecintaan pada rel, stasiun, dan perjalanan. Setiap episode membawa mereka menyusuri jalur kereta Jepang sambil belajar hal-hal baru. Tontonan ringan yang hangat untuk penggemar kereta maupun penonton santai.","title":"TETSURYO! Bertemu dengan Gadis Kereta Api","totalEpisodes":null,"type":"TV","year":2026}],"site":{"baseUrl":"https://example.com","description":"Katalog anime subtitle Indonesia dengan episode yang diputar langsung dari kanal YouTube resmi Muse Indonesia dan Ani-One Indonesia.","name":"AnimeKu","tagline":"Nonton Anime Subtitle Indonesia"}}
+{
+  "_catatan": "Data katalog AnimeKu. Edit file ini untuk menambah/mengubah anime, lalu jalankan `npm run build`. Judul (title), poster (posterUrl), dan rating disinkronkan dari MyAnimeList lewat `npm run sync:mal` (Jikan API; pencarian memakai field malQuery). titleId adalah judul Indonesia/Inggris dari YouTube agar tetap bisa dicari. youtubeId adalah ID video episode dari kanal YouTube resmi Muse Indonesia / Ani-One Indonesia (bagian setelah watch?v=).",
+  "anime": [
+    {
+      "altTitle": "Firefly Wedding",
+      "channel": "Muse Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-11",
+          "number": 1,
+          "title": "Episode 01",
+          "youtubeId": "_2yNEf96QJM"
+        }
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "Sejarah",
+        "Seinen"
+      ],
+      "malId": 63293,
+      "malQuery": "Hotaru no Yomeiri",
+      "malUrl": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1172/159893l.jpg",
+      "rating": 7.73,
+      "scheduleDay": "Jumat",
+      "scheduleTime": "23:00",
+      "season": "Fall",
+      "slug": "pernikahan-kunang-kunang",
+      "source": "Manga",
+      "status": "Ongoing",
+      "studio": "David Production",
+      "synopsis": "Di era Meiji, seorang gadis bangsawan yang hidupnya terancam penyakit mematikan bertemu pembunuh bayaran yang justru ditugaskan menghabisinya. Demi bertahan hidup, ia menawarkan pernikahan sebagai imbalan perlindungan. Hubungan yang dimulai dari kesepakatan dingin perlahan berubah jadi ikatan yang rumit dan menegangkan.",
+      "title": "Hotaru no Yomeiri",
+      "titleEnglish": "Firefly Wedding",
+      "titleId": "Pernikahan Kunang-kunang",
+      "titleJapanese": "ホタルの嫁入り",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2026
+    },
+    {
+      "altTitle": "Ansatsu Kyoushitsu",
+      "channel": "Muse Indonesia",
+      "duration": "23 menit",
+      "episodes": [
+        {
+          "date": "2026-11-20",
+          "number": 1,
+          "title": "Episode 01",
+          "youtubeId": "42GyotXkwxY"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "School",
+        "Shounen"
+      ],
+      "malId": 24833,
+      "malQuery": "Ansatsu Kyoushitsu",
+      "malUrl": "https://myanimelist.net/anime/24833/Ansatsu_Kyoushitsu",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/5/75639l.jpg",
+      "rating": 8.06,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Winter",
+      "slug": "assassination-classroom",
+      "source": "Manga",
+      "status": "Completed",
+      "studio": "Lerche",
+      "synopsis": "Kelas 3-E mendapat guru baru berupa makhluk gurita super cepat yang mengancam akan menghancurkan Bumi dalam setahun. Para murid diberi tugas membunuhnya sebelum tenggat, tetapi sang guru justru mengajar dengan sepenuh hati. Di antara upaya pembunuhan yang gagal, kelas buangan ini perlahan menemukan harga dirinya.",
+      "title": "Ansatsu Kyoushitsu",
+      "titleEnglish": "Assassination Classroom",
+      "titleId": "Assassination Classroom",
+      "titleJapanese": "暗殺教室",
+      "totalEpisodes": 22,
+      "type": "TV",
+      "year": 2015
+    },
+    {
+      "altTitle": "Sekai Saikyou no Kouei",
+      "channel": "Muse Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-11-18",
+          "number": 1,
+          "title": "Episode 01",
+          "youtubeId": "2C4i30dG_rY"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Isekai",
+        "Reincarnation"
+      ],
+      "malId": 62435,
+      "malQuery": "Sekai Saikyou no Kouei: Meikyuukoku no Shinjin Tansakusha",
+      "malUrl": "https://myanimelist.net/anime/62435/Sekai_Saikyou_no_Kouei__Meikyuukoku_no_Shinjin_Tansakusha",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1380/157378l.jpg",
+      "rating": 5.77,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Summer",
+      "slug": "garda-belakang-terkuat-di-dunia",
+      "source": "Light Novel",
+      "status": "Completed",
+      "studio": "Maho Film",
+      "synopsis": "Seorang pegawai kantoran yang tewas karena kecelakaan terlahir kembali di dunia labirin dengan pekerjaan yang tidak pernah ia dengar: garda belakang. Bukannya lemah, peran pendukung itu ternyata menyimpan kemampuan luar biasa untuk memperkuat party-nya. Bersama rekan-rekan barunya, ia menaklukkan labirin selangkah demi selangkah.",
+      "title": "Sekai Saikyou no Kouei: Meikyuukoku no Shinjin Tansakusha",
+      "titleEnglish": "The World's Strongest Rearguard",
+      "titleId": "Garda Belakang Terkuat di Dunia",
+      "titleJapanese": "世界最強の後衛 ～迷宮国の新人探索者～",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2024
+    },
+    {
+      "altTitle": "Black Torch",
+      "channel": "Muse Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-11-15",
+          "number": 1,
+          "title": "Episode 01",
+          "youtubeId": "3VyQecb0KUg"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Shounen",
+        "Supernatural"
+      ],
+      "malId": 61169,
+      "malQuery": "BLACK TORCH",
+      "malUrl": "https://myanimelist.net/anime/61169/Black_Torch",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1965/158363l.jpg",
+      "rating": 6.66,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Summer",
+      "slug": "black-torch",
+      "source": "Manga",
+      "status": "Completed",
+      "studio": "100studio",
+      "synopsis": "Jirou Azuma, keturunan ninja yang bisa berbicara dengan hewan, menyelamatkan kucing hitam misterius yang ternyata roh legendaris bernama Ragou. Pertemuan itu menyeretnya ke perang tersembunyi antara manusia dan mononoke. Dengan kekuatan baru yang berbahaya, Jirou harus belajar mengendalikan api hitam dalam dirinya.",
+      "title": "Black Torch",
+      "titleEnglish": "Black Torch",
+      "titleId": "BLACK TORCH",
+      "titleJapanese": "BLACK TORCH",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2026
+    },
+    {
+      "altTitle": "One Punch Man",
+      "channel": "Muse Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-11-10",
+          "number": 1,
+          "title": "Episode 01",
+          "youtubeId": "0gzK6Zs1zvA"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Parody",
+        "Super Power",
+        "Adult Cast"
+      ],
+      "malId": 30276,
+      "malQuery": "One Punch Man",
+      "malUrl": "https://myanimelist.net/anime/30276/One_Punch_Man",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/12/76049l.jpg",
+      "rating": 8.47,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Fall",
+      "slug": "one-punch-man",
+      "source": "Manga",
+      "status": "Completed",
+      "studio": "Madhouse",
+      "synopsis": "Saitama berlatih begitu keras sampai rambutnya rontok dan ia bisa mengalahkan monster apa pun hanya dengan satu pukulan. Masalahnya, kemenangan yang terlalu mudah membuatnya bosan setengah mati. Ia pun bergabung dengan Asosiasi Pahlawan berharap menemukan lawan yang sepadan.",
+      "title": "One Punch Man",
+      "titleEnglish": "One-Punch Man",
+      "titleJapanese": "ワンパンマン",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2015
+    },
+    {
+      "altTitle": "Kemono Jihen",
+      "channel": "Muse Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-11-08",
+          "number": 1,
+          "title": "Episode 01",
+          "youtubeId": "bu634LsPyt8"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Mystery",
+        "Shounen",
+        "Supernatural",
+        "Detective",
+        "Mythology"
+      ],
+      "malId": 40908,
+      "malQuery": "Kemono Jihen",
+      "malUrl": "https://myanimelist.net/anime/40908/Kemono_Jihen",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1258/108331l.jpg",
+      "rating": 7.35,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Winter",
+      "slug": "kemono-jihen",
+      "source": "Manga",
+      "status": "Completed",
+      "studio": "Ajia-do",
+      "synopsis": "Detektif Inugami menyelidiki kematian ternak misterius di sebuah desa dan bertemu Kabane, bocah pendiam yang dijauhi warga. Kabane ternyata setengah ghoul dengan kemampuan regenerasi luar biasa. Ia diajak ke Tokyo untuk bekerja di agensi yang menangani kasus-kasus kemono sambil mencari orang tuanya.",
+      "title": "Kemono Jihen",
+      "titleEnglish": "Kemono Jihen",
+      "titleJapanese": "怪物事変",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2021
+    },
+    {
+      "altTitle": "Tokyo Revengers",
+      "channel": "Muse Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-12",
+          "number": 17,
+          "title": "Episode 17",
+          "youtubeId": "YeZ4H5hUgPw"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "School",
+        "Shounen",
+        "Delinquents",
+        "Time Travel"
+      ],
+      "malId": 42249,
+      "malQuery": "Tokyo Revengers",
+      "malUrl": "https://myanimelist.net/anime/42249/Tokyo_Revengers",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1839/122012l.jpg",
+      "rating": 7.8,
+      "scheduleDay": "Sabtu",
+      "scheduleTime": "21:00",
+      "season": "Spring",
+      "slug": "tokyo-revengers",
+      "source": "Manga",
+      "status": "Ongoing",
+      "studio": "Liden Films",
+      "synopsis": "Takemichi yang hidupnya gagal total tiba-tiba kembali ke masa SMP, tepat sebelum geng Tokyo Manji mengubah hidup orang-orang terdekatnya. Dengan ingatan masa depan, ia bertekad mengubah takdir dan menyelamatkan mantan pacarnya. Setiap lompatan waktu membawa konsekuensi yang tidak terduga.",
+      "title": "Tokyo Revengers",
+      "titleEnglish": "Tokyo Revengers",
+      "titleJapanese": "東京リベンジャーズ",
+      "totalEpisodes": 24,
+      "type": "TV",
+      "year": 2021
+    },
+    {
+      "altTitle": "Doraemon",
+      "channel": "Muse Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-13",
+          "number": 180,
+          "title": "Episode 180",
+          "youtubeId": "ChFLNcMYf6s"
+        }
+      ],
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Kids",
+        "Sci-Fi",
+        "Shounen"
+      ],
+      "malId": 8687,
+      "malQuery": "Doraemon (2005)",
+      "malUrl": "https://myanimelist.net/anime/8687/Doraemon_2005",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/6/23935l.jpg",
+      "rating": 7.79,
+      "scheduleDay": "Minggu",
+      "scheduleTime": "08:00",
+      "season": "Spring",
+      "slug": "doraemon",
+      "source": "Manga",
+      "status": "Ongoing",
+      "studio": "Shin-Ei Animation",
+      "synopsis": "Robot kucing dari abad ke-22 datang untuk membantu Nobita, bocah pemalas yang selalu sial. Dengan kantong ajaib berisi alat-alat masa depan, keseharian mereka berubah jadi petualangan kocak. Namun setiap alat canggih selalu datang dengan masalah baru yang harus dibereskan.",
+      "title": "Doraemon (2005)",
+      "titleEnglish": null,
+      "titleId": "Doraemon",
+      "titleJapanese": "ドラえもん (2005)",
+      "totalEpisodes": null,
+      "type": "TV",
+      "year": 2005
+    },
+    {
+      "altTitle": "Gensou Suikoden",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-14",
+          "number": 9,
+          "title": "Episode 9",
+          "youtubeId": "bcEFf93jXGQ"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "malId": 61140,
+      "malQuery": "Gensou Suikoden",
+      "malUrl": "https://myanimelist.net/anime/61140/Gensou_Suikoden",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1579/160352l.jpg",
+      "rating": 6.25,
+      "scheduleDay": "Senin",
+      "scheduleTime": "22:30",
+      "season": "Fall",
+      "slug": "suikoden-the-anime",
+      "source": "Game",
+      "status": "Ongoing",
+      "studio": "Konami animation",
+      "synopsis": "Di tengah konflik antara kekaisaran dan pasukan pembebasan, seorang pemuda terpaksa meninggalkan kehidupan tenangnya dan memikul beban takdir 108 Bintang. Ia mengumpulkan rekan-rekan dari berbagai latar untuk melawan tirani. Setiap pertempuran menguji kesetiaan dan pengorbanan para pejuang muda ini.",
+      "title": "Gensou Suikoden",
+      "titleEnglish": "Suikoden: The Anime",
+      "titleId": "Suikoden: The Anime",
+      "titleJapanese": "幻想水滸伝",
+      "totalEpisodes": 23,
+      "type": "TV",
+      "year": 2026
+    },
+    {
+      "altTitle": "Tensei Kizoku Kantei Skill de Nariagaru Season 3",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-15",
+          "number": 35,
+          "title": "Episode 35",
+          "youtubeId": "Yw7984uNxqQ"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Isekai",
+        "Reincarnation",
+        "Adventure"
+      ],
+      "malId": 60601,
+      "malQuery": "Tensei Kizoku Kantei Skill de Nariagaru 3rd Season",
+      "malUrl": "https://myanimelist.net/anime/60601/Tensei_Kizoku_Kantei_Skill_de_Nariagaru_3rd_Season",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1533/159859l.jpg",
+      "rating": 7.38,
+      "scheduleDay": "Selasa",
+      "scheduleTime": "23:00",
+      "season": "Fall",
+      "slug": "reinkarnasi-menjadi-aristokrat-musim-3",
+      "source": "Light Novel",
+      "status": "Ongoing",
+      "studio": "compTown",
+      "synopsis": "Ars Louvent terlahir kembali sebagai bangsawan kecil dengan kemampuan menilai bakat seseorang hanya dengan melihatnya. Ia merekrut orang-orang berbakat yang terabaikan dan membangun wilayahnya jadi kekuatan yang diperhitungkan. Di musim ketiga, perebutan kekuasaan kekaisaran makin memanas dan Ars harus memilih langkah dengan cermat.",
+      "title": "Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season",
+      "titleEnglish": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
+      "titleId": "Reinkarnasi Menjadi Aristokrat Musim 3",
+      "titleJapanese": "転生貴族、鑑定スキルで成り上がる 第3期",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2026
+    },
+    {
+      "altTitle": "Tensei Goblin dakedo Shitsumon Aru?",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-10",
+          "number": 9,
+          "title": "Episode 9",
+          "youtubeId": "iR-49APN7gg"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Isekai",
+        "Reincarnation"
+      ],
+      "malId": 63712,
+      "malQuery": "Tensei Goblin dakedo Shitsumon Aru?",
+      "malUrl": "https://myanimelist.net/anime/63712/Tensei_Goblin_dakedo_Shitsumon_Aru",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1760/159941l.jpg",
+      "rating": 6.49,
+      "scheduleDay": "Rabu",
+      "scheduleTime": "22:00",
+      "season": "Fall",
+      "slug": "mau-tahu-lika-liku-reinkarnasi-goblin",
+      "source": "Manga",
+      "status": "Ongoing",
+      "studio": "Bakkka",
+      "synopsis": "Seorang pria terbangun sebagai goblin lemah di dunia fantasi yang kejam, tempat monster rendahan hanya jadi mangsa. Dengan akal dan keberanian, ia berlatih, berevolusi, dan membangun kelompoknya sendiri. Perjalanan goblin kecil ini membuktikan bahwa yang lemah pun bisa mengubah nasibnya.",
+      "title": "Tensei Goblin dakedo Shitsumon Aru?",
+      "titleEnglish": "So What's Wrong with Getting Reborn as a Goblin?",
+      "titleId": "Mau Tahu Lika-liku Reinkarnasi Goblin?",
+      "titleJapanese": "転生ゴブリンだけど質問ある？",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2026
+    },
+    {
+      "altTitle": "Haikyuu!! To the Top",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-11-25",
+          "number": 6,
+          "title": "Episode 6",
+          "youtubeId": "cGRhgM6Oz4k"
+        }
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "School",
+        "Sports",
+        "Team Sports"
+      ],
+      "malId": 38883,
+      "malQuery": "Haikyuu!! To the Top",
+      "malUrl": "https://myanimelist.net/anime/38883/Haikyuu_To_the_Top",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1813/105367l.jpg",
+      "rating": 8.37,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Winter",
+      "slug": "haikyu-season-4",
+      "source": "Manga",
+      "status": "Completed",
+      "studio": "Production I.G",
+      "synopsis": "Setelah lolos ke turnamen nasional, tim voli Karasuno berlatih lebih keras dari sebelumnya. Hinata dan Kageyama mengikuti kamp pelatihan terpisah dan pulang membawa pelajaran baru. Di panggung nasional, mereka harus membuktikan bahwa burung gagak yang dulu jatuh kini siap terbang lagi.",
+      "title": "Haikyuu!! To the Top",
+      "titleEnglish": "Haikyu!! To the Top",
+      "titleId": "Haikyu!! Season 4",
+      "titleJapanese": "ハイキュー!! TO THE TOP",
+      "totalEpisodes": 25,
+      "type": "TV",
+      "year": 2020
+    },
+    {
+      "altTitle": "Kidou Senshi Gundam 00",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-08",
+          "number": 24,
+          "title": "Episode 24",
+          "youtubeId": "M9ZGr6Iw9W8"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Mecha",
+        "Sci-Fi",
+        "Military",
+        "Space"
+      ],
+      "malId": 2581,
+      "malQuery": "Kidou Senshi Gundam 00",
+      "malUrl": "https://myanimelist.net/anime/2581/Kidou_Senshi_Gundam_00",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/3/13200l.jpg",
+      "rating": 8.1,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Fall",
+      "slug": "mobile-suit-gundam-00",
+      "source": "Original",
+      "status": "Completed",
+      "studio": "Sunrise",
+      "synopsis": "Di abad ke-24, dunia terpecah oleh perebutan energi surya dan konflik bersenjata yang tak kunjung usai. Organisasi misterius Celestial Being muncul dengan empat Gundam untuk memberantas perang dengan cara berperang. Para pilot muda di baliknya menyimpan luka masa lalu yang dalam.",
+      "title": "Kidou Senshi Gundam 00",
+      "titleEnglish": "Mobile Suit Gundam 00",
+      "titleId": "Mobile Suit Gundam 00",
+      "titleJapanese": "機動戦士ガンダム00",
+      "totalEpisodes": 25,
+      "type": "TV",
+      "year": 2007
+    },
+    {
+      "altTitle": "Bleach: Sennen Kessen-hen - Kashin-tan",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-14",
+          "number": 41,
+          "title": "Episode 41",
+          "youtubeId": "AM_6u4HRgC4"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Shounen",
+        "Supernatural"
+      ],
+      "malId": 60636,
+      "malQuery": "Bleach: Sennen Kessen-hen - Kashin-tan",
+      "malUrl": "https://myanimelist.net/anime/60636/Bleach__Sennen_Kessen-hen_-_Kashin-tan",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1275/158595l.jpg",
+      "rating": 8.76,
+      "scheduleDay": "Kamis",
+      "scheduleTime": "23:30",
+      "season": "Fall",
+      "slug": "bleach-thousand-year-blood-war-the-calamity",
+      "source": "Manga",
+      "status": "Ongoing",
+      "studio": "Pierrot Films",
+      "synopsis": "Perang seribu tahun antara Shinigami dan Quincy mencapai titik paling genting ketika Raja Roh terancam dan tiga dunia berada di ambang kehancuran. Ichigo dan para kapten Gotei 13 bertarung habis-habisan melawan pasukan Yhwach. Setiap bankai dan pengorbanan menentukan nasib Soul Society.",
+      "title": "Bleach: Sennen Kessen-hen - Kashin-tan",
+      "titleEnglish": "Bleach: Thousand-Year Blood War - The Calamity",
+      "titleId": "BLEACH: Thousand-Year Blood War - The Calamity",
+      "titleJapanese": "BLEACH 千年血戦篇-禍進譚-",
+      "totalEpisodes": 10,
+      "type": "TV",
+      "year": 2026
+    },
+    {
+      "altTitle": "Shokugeki no Souma: Shin no Sara",
+      "channel": "Ani-One Indonesia",
+      "duration": "23 menit",
+      "episodes": [
+        {
+          "date": "2026-12-09",
+          "number": 11,
+          "title": "Episode 11",
+          "youtubeId": "4QtVpENSuJY"
+        }
+      ],
+      "genres": [
+        "Comedy",
+        "Ecchi",
+        "School",
+        "Shounen",
+        "Gourmet"
+      ],
+      "malId": 39940,
+      "malQuery": "Shokugeki no Souma: Shin no Sara",
+      "malUrl": "https://myanimelist.net/anime/39940/Shokugeki_no_Souma__Shin_no_Sara",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1072/110175l.jpg",
+      "rating": 7.73,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Fall",
+      "slug": "food-wars-shokugeki-no-soma-the-fourth-plate",
+      "source": "Manga",
+      "status": "Completed",
+      "studio": "J.C.Staff",
+      "synopsis": "Soma dan kawan-kawannya menghadapi ujian kelulusan sekaligus perlawanan terakhir terhadap rezim Central di Akademi Totsuki. Pertandingan masak shokugeki demi shokugeki menentukan masa depan sekolah kuliner paling elite di Jepang. Soma harus membuktikan masakan kedai rakyat pun bisa mengguncang dunia fine dining.",
+      "title": "Shokugeki no Souma: Shin no Sara",
+      "titleEnglish": "Food Wars! The Fourth Plate",
+      "titleId": "Food Wars! Shokugeki no Soma the Fourth Plate",
+      "titleJapanese": "食戟のソーマ 神ノ皿",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2019
+    },
+    {
+      "altTitle": "Gintama'",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-11",
+          "number": 80,
+          "title": "Episode 80",
+          "youtubeId": "nciyD9pAfIM"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Parody",
+        "Sci-Fi",
+        "Shounen",
+        "Gag Humor",
+        "Historical",
+        "Samurai"
+      ],
+      "malId": 9969,
+      "malQuery": "Gintama'",
+      "malUrl": "https://myanimelist.net/anime/9969/Gintama",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/4/50361l.jpg",
+      "rating": 9.02,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Spring",
+      "slug": "gintama-season-2",
+      "source": "Manga",
+      "status": "Completed",
+      "studio": "Sunrise",
+      "synopsis": "Di Edo yang dikuasai alien Amanto, samurai pengangguran Gintoki menjalankan usaha serabutan Yorozuya bersama Shinpachi dan Kagura. Pekerjaan apa pun mereka terima, dari mencari kucing sampai menghadapi organisasi kriminal. Di balik kekonyolannya, trio ini selalu berdiri membela orang-orang yang mereka sayangi.",
+      "title": "Gintama'",
+      "titleEnglish": "Gintama Season 2",
+      "titleId": "Gintama Season 2",
+      "titleJapanese": "銀魂'",
+      "totalEpisodes": 51,
+      "type": "TV",
+      "year": 2011
+    },
+    {
+      "altTitle": "Yuru Camp Season 3",
+      "channel": "Ani-One Indonesia",
+      "duration": "23 menit",
+      "episodes": [
+        {
+          "date": "2026-12-07",
+          "number": 12,
+          "title": "Episode 12",
+          "youtubeId": "ZSCAt1cntLg"
+        }
+      ],
+      "genres": [
+        "Comedy",
+        "Iyashikei",
+        "Slice of Life",
+        "CGDCT"
+      ],
+      "malId": 53410,
+      "malQuery": "Yuru Camp Season 3",
+      "malUrl": "https://myanimelist.net/anime/53410/Yuru_Camp△_Season_3",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1178/142710l.jpg",
+      "rating": 8.05,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Spring",
+      "slug": "laid-back-camp-season-3",
+      "source": "Manga",
+      "status": "Completed",
+      "studio": "Eight Bit",
+      "synopsis": "Rin, Nadeshiko, dan teman-teman klub outdoor kembali berkemah menikmati alam Jepang yang menenangkan. Dari memasak di tepi danau sampai menatap Gunung Fuji, setiap perjalanan sederhana terasa hangat. Anime santai ini adalah obat penat terbaik setelah hari yang panjang.",
+      "title": "Yuru Camp△ Season 3",
+      "titleEnglish": "Laid-Back Camp Season 3",
+      "titleId": "LAID-BACK CAMP Season 3",
+      "titleJapanese": "ゆるキャン△ SEASON3",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2024
+    },
+    {
+      "altTitle": "Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-11-28",
+          "number": 1,
+          "title": "Episode 1",
+          "youtubeId": "998x3MGkonc"
+        }
+      ],
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy",
+        "Isekai",
+        "Crossdressing",
+        "Reincarnation"
+      ],
+      "malId": 53590,
+      "malQuery": "Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita",
+      "malUrl": "https://myanimelist.net/anime/53590/Saijaku_Tamer_wa_Gomi_Hiroi_no_Tabi_wo_Hajimemashita",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1280/138474l.jpg",
+      "rating": 7.58,
+      "scheduleDay": null,
+      "scheduleTime": null,
+      "season": "Winter",
+      "slug": "the-weakest-tamer-began-a-journey-to-pick-up-trash",
+      "source": "Light Novel",
+      "status": "Completed",
+      "studio": "Studio Massket",
+      "synopsis": "Ivy terlahir dengan skill penjinak bintang nol dan diusir dari desanya karena dianggap pembawa sial. Dalam pelarian, ia berteman dengan slime kecil bernama Sora dan bertahan hidup dari memungut sampah. Perjalanan gadis kecil ini dipenuhi kehangatan orang-orang baik yang ia temui di jalan.",
+      "title": "Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita.",
+      "titleEnglish": "The Weakest Tamer Began a Journey to Pick Up Trash",
+      "titleId": "The Weakest Tamer Began a Journey to Pick Up Trash",
+      "titleJapanese": "最弱テイマーはゴミ拾いの旅を始めました。",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2024
+    },
+    {
+      "altTitle": "Hotel Inhumans Season 2",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-12",
+          "number": 24,
+          "title": "Episode 24",
+          "youtubeId": "mSDXc9hU43k"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Seinen"
+      ],
+      "malId": 62590,
+      "malQuery": "Hotel Inhumans 2nd Season",
+      "malUrl": "https://myanimelist.net/anime/62590/Hotel_Inhumans_2nd_Season",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1903/159928l.jpg",
+      "rating": 6.83,
+      "scheduleDay": "Jumat",
+      "scheduleTime": "21:30",
+      "season": "Fall",
+      "slug": "hotel-inhumans-season-2",
+      "source": "Manga",
+      "status": "Ongoing",
+      "studio": "Bridge",
+      "synopsis": "Hotel Inhumans adalah penginapan eksklusif yang hanya melayani tamu dari dunia bawah: para pembunuh bayaran. Dua concierge-nya memenuhi permintaan apa pun, dari senjata sampai penghilangan jejak, dengan pelayanan kelas satu. Di musim kedua, tamu-tamu baru membawa permintaan yang makin berbahaya.",
+      "title": "Hotel Inhumans 2nd Season",
+      "titleEnglish": "Hotel Inhumans Season 2",
+      "titleId": "HOTEL INHUMANS Season 2",
+      "titleJapanese": "ホテル・インヒューマンズ 第2期",
+      "totalEpisodes": 13,
+      "type": "TV",
+      "year": 2026
+    },
+    {
+      "altTitle": "Tetsuryou! Meet with Tetsudou Musume",
+      "channel": "Ani-One Indonesia",
+      "duration": "24 menit",
+      "episodes": [
+        {
+          "date": "2026-12-15",
+          "number": 10,
+          "title": "Episode 10",
+          "youtubeId": "K2qI7teYXkY"
+        }
+      ],
+      "genres": [
+        "Comedy",
+        "School",
+        "Slice of Life",
+        "Adult Cast",
+        "CGDCT"
+      ],
+      "malId": 62615,
+      "malQuery": "Tetsuryou! Meet with Tetsudou Musume",
+      "malUrl": "https://myanimelist.net/anime/62615/Tetsuryou_Meet_with_Tetsudou_Musume",
+      "posterUrl": "https://cdn.myanimelist.net/images/anime/1618/160107l.jpg",
+      "rating": 6.48,
+      "scheduleDay": "Senin",
+      "scheduleTime": "20:30",
+      "season": "Fall",
+      "slug": "tetsuryo-bertemu-dengan-gadis-kereta-api",
+      "source": "Original",
+      "status": "Ongoing",
+      "studio": "East Fish Studio",
+      "synopsis": "Sekelompok gadis penggemar kereta api berkumpul dalam klub yang sama dan berbagi kecintaan pada rel, stasiun, dan perjalanan. Setiap episode membawa mereka menyusuri jalur kereta Jepang sambil belajar hal-hal baru. Tontonan ringan yang hangat untuk penggemar kereta maupun penonton santai.",
+      "title": "Tetsuryou! Meet with Tetsudou Musume",
+      "titleEnglish": "Tetsuryou! Meet with Tetsudou Musume",
+      "titleId": "TETSURYO! Bertemu dengan Gadis Kereta Api",
+      "titleJapanese": "てつりょー！meet with 鉄道むすめ",
+      "totalEpisodes": 12,
+      "type": "TV",
+      "year": 2026
+    }
+  ],
+  "site": {
+    "baseUrl": "https://example.com",
+    "description": "Katalog anime subtitle Indonesia dengan episode yang diputar langsung dari kanal YouTube resmi Muse Indonesia dan Ani-One Indonesia.",
+    "name": "AnimeKu",
+    "tagline": "Nonton Anime Subtitle Indonesia"
+  }
+}
