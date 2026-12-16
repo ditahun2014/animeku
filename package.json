@@ -1,0 +1,1 @@
+{"description":"Website katalog anime statis dengan episode embed YouTube resmi Muse Indonesia / Ani-One Indonesia. Siap deploy ke Cloudflare Pages.","engines":{"node":">=18"},"name":"animeku-site","private":true,"scripts":{"build":"node build.mjs","dev":"node build.mjs && npx --yes serve dist -l 3000","preview":"npx --yes serve dist -l 3000"},"type":"module","version":"1.0.0"}
