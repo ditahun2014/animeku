@@ -177,6 +177,9 @@ function layout({ title, description, active, main, extraScripts = "" }) {
 <title>${esc(title)} | ${esc(SITE.name)}</title>
 <meta name="description" content="${esc(description || SITE.description)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;1,700&display=swap">
 <link rel="stylesheet" href="/assets/styles.css">
 <script>try{var t=localStorage.getItem("animeku-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
@@ -241,8 +244,10 @@ function homePage() {
         <h2 class="hero-title"><a href="${detailUrl(a)}">${esc(a.title)}</a><span class="year-badge">${a.year}</span></h2>
         <p class="hero-genres">${a.genres.map((g) => `<a href="/genre/${genreSlug(g)}/">${esc(g)}</a>`).join(" · ")}</p>
         <p class="hero-synopsis">${esc(a.synopsis)}</p>
-        <div class="hero-meta"><span><b>Status:</b> ${esc(a.status)}</span><span><b>Type:</b> ${esc(a.type)}</span>
-        <span class="star">★ ${a.rating.toFixed(2)}</span></div>
+        <div class="hero-meta"><span class="hero-chip"><b>Status</b> ${esc(a.status)}</span><span class="hero-chip"><b>Type</b> ${esc(a.type)}</span>
+        <span class="hero-chip star">★ ${a.rating.toFixed(2)}</span></div>
+        <div class="hero-cta"><a class="btn btn-green hero-btn" href="${epUrl(a, latestEp(a).number)}">▶ Nonton Episode Terbaru</a>
+        <a class="btn hero-btn hero-btn-ghost" href="${detailUrl(a)}">Detail Anime</a></div>
       </div>
     </div></section>`).join("");
   const main = `
