@@ -123,28 +123,32 @@
   const normText = (s) => String(s == null ? "" : s).toLowerCase()
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9']+/g, " ").replace(/\s+/g, " ").trim();
-  // Skor satu field terhadap query: persis > diawali > kata diawali > mengandung.
-  function fieldScore(field, q) {
-    const f = normText(field);
-    if (!f || !q) return 0;
-    if (f === q) return 100;
-    if (f.startsWith(q)) return 80;
-    if (f.split(" ").some((w) => w.startsWith(q))) return 60;
-    if (f.includes(q)) return 40;
-    return 0;
+  // Ranking berjenjang, prioritas judul yang tampil: judul diawali query,
+  // kata di judul diawali query, judul mengandung query, alias diawali
+  // query, alias mengandung query, terakhir genre/channel. Di dalam satu
+  // tingkat urut abjad judul biar hasilnya bisa ditebak.
+  function searchRank(a, q) {
+    const title = normText(a.title);
+    const aliases = (a.aliases || []).map(normText);
+    if (title.startsWith(q)) return 0;
+    if (title.split(" ").some((w) => w.startsWith(q))) return 1;
+    if (title.includes(q)) return 2;
+    if (aliases.some((x) => x.startsWith(q))) return 3;
+    if (aliases.some((x) => x.includes(q))) return 4;
+    const words = q.split(" ");
+    if (words.length > 1 && words.every((w) => title.includes(w))) return 2;
+    if (words.length > 1 && words.every((w) => aliases.join(" ").includes(w))) return 4;
+    if ((a.genres || []).some((g) => normText(g).includes(q))) return 5;
+    if (normText(a.channel).includes(q)) return 6;
+    return -1;
   }
   // Cocokkan judul default MAL + semua alias (Inggris/Jepang/Indonesia) + genre + channel.
   function matchAnime(items, query) {
     const q = normText(query);
     if (!q) return [];
-    return items.map((a) => {
-      let score = fieldScore(a.title, q) * 3;
-      (a.aliases || []).forEach((alias) => { score = Math.max(score, fieldScore(alias, q) * 2); });
-      (a.genres || []).forEach((g) => { score = Math.max(score, fieldScore(g, q)); });
-      score = Math.max(score, fieldScore(a.channel, q));
-      return { a, score };
-    }).filter((x) => x.score > 0)
-      .sort((x, y) => y.score - x.score || (y.a.rating || 0) - (x.a.rating || 0))
+    return items.map((a) => ({ a, rank: searchRank(a, q) }))
+      .filter((x) => x.rank >= 0)
+      .sort((x, y) => x.rank - y.rank || x.a.title.localeCompare(y.a.title))
       .map((x) => x.a);
   }
 
