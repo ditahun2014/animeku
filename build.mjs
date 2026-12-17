@@ -71,6 +71,34 @@ const NAV = [
   ["Movies", "/anime/?type=movie", "movies"], ["Live Action", "/anime/?kategori=live-action", "live"],
   ["Donghua", "/anime/?kategori=donghua", "donghua"]
 ];
+
+// Ikon SVG stroke (pengganti emoji/glyph header)
+const svgIcon=(paths,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICON={
+ bookmark:svgIcon('<path d="M6 3h12v18l-6-4-6 4z"/>'),
+ mail:svgIcon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+ moon:svgIcon('<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>'),
+ menu:svgIcon('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+ search:svgIcon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',16),
+ play:svgIcon('<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',16),
+};
+
+// Ikon inline orisinal (stroke konsisten, ukuran diatur CSS .icon)
+const ICON_PATHS = {
+  "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+  "chevron-left": '<path d="m15 6-6 6 6 6"/>',
+  "chevron-right": '<path d="m9 6 6 6-6 6"/>',
+  "arrow-left": '<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
+  "arrow-right": '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+  "arrow-up": '<path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>',
+  "arrow-up-right": '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+  sort: '<path d="M7 4v13"/><path d="m4 14 3 3 3-3"/><path d="M17 20V7"/><path d="m14 10 3-3 3 3"/>',
+  check: '<path d="m4 12.5 5 5L20 6.5"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor" stroke="none"/>'
+};
+const icon = (name) => `<svg class="icon icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[name] || ""}</svg>`;
+const crumbSep = `<span class="sep" aria-hidden="true">${icon("chevron-right")}</span>`;
+
 function header(active) {
   const links = NAV.map(([label, href, key]) => `<li><a href="${href}"${key === active ? ' class="active"' : ""}>${label}</a></li>`).join("");
   const moreLinks = popularGenres.slice(0, 8).map((g) => `<a href="/genre/${genreSlug(g)}/">Genre ${esc(g)}</a>`).join("")
@@ -79,20 +107,20 @@ function header(active) {
   return `<header class="topbar"><div class="container topbar-in">
     ${logo()}
     <div class="topbar-right">
-      <a class="icon-btn hide-mobile" href="/anime/?order=update" title="Watchlist / update terbaru" aria-label="Watchlist">🔖</a>
+      <a class="icon-btn hide-mobile" href="/anime/?order=update" title="Watchlist / update terbaru" aria-label="Watchlist">${ICON.bookmark}</a>
       <div class="search-wrap">
         <form class="search-form" action="/search/" method="get" role="search">
-          <span class="s-icon">⌕</span><input type="search" name="s" id="live-search-input" placeholder="Cari anime..." aria-label="Cari anime" autocomplete="off">
+          <span class="s-icon">${ICON.search}</span><input type="search" name="s" id="live-search-input" placeholder="Cari anime..." aria-label="Cari anime" autocomplete="off">
         </form>
         <div class="live-search" id="live-search" hidden></div>
       </div>
-      <a class="icon-btn hide-mobile" href="mailto:halo@example.com" title="Email" aria-label="Email">✉</a>
-      <button class="icon-btn" id="theme-toggle" title="Ganti tema" aria-label="Ganti tema">☾</button>
-      <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <a class="icon-btn hide-mobile" href="mailto:halo@example.com" title="Email" aria-label="Email">${ICON.mail}</a>
+      <button class="icon-btn" id="theme-toggle" title="Ganti tema" aria-label="Ganti tema">${ICON.moon}</button>
+      <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">${ICON.menu}</button>
     </div>
   </div></header>
   <nav class="green-nav"><div class="container"><ul>${links}
-    <li><button class="more-btn" id="more-btn">More ▾</button><div class="more-menu" id="more-menu">${moreLinks}</div></li>
+    <li><button class="more-btn" id="more-btn">More ${icon("chevron-down")}</button><div class="more-menu" id="more-menu">${moreLinks}</div></li>
   </ul></div></nav>
   <div class="mobile-drawer" id="mobile-drawer">${drawer}</div>`;
 }
@@ -109,7 +137,7 @@ function sidebar() {
       <a href="${detailUrl(a)}">${posterImg(a, "trend-thumb")}</a>
       <div class="trend-info"><a class="trend-title" href="${detailUrl(a)}">${esc(a.title)}</a>
       <div class="trend-genres">Genres: ${esc(a.genres.join(", "))}</div>
-      <span class="star">★ ${a.rating.toFixed(2)}</span></div></div>`).join("");
+      <span class="star">${icon("star")}${a.rating.toFixed(2)}</span></div></div>`).join("");
   const commentRows = COMMENTS.map(([name, time, text, color], i) => {
     const a = updates[i % updates.length];
     return `<div class="comment-row"><span class="avatar" style="background:${color}">${esc(name[0])}</span>
@@ -123,7 +151,7 @@ function sidebar() {
       const n = ANIME.filter((a) => a.year === y && a.season === s).length;
       return n ? `<a href="/anime/?season=${s}-${y}">${s} (${n})</a>` : "";
     }).join("");
-    return `<details${idx === 0 ? " open" : ""}><summary>${y}</summary><div class="season-links">${seasons}</div></details>`;
+    return `<details${idx === 0 ? " open" : ""}><summary>${y}${icon("chevron-down")}</summary><div class="season-links">${seasons}</div></details>`;
   }).join("");
   return `<aside class="sidebar">
     <div class="side-card">
@@ -146,7 +174,7 @@ function footer() {
   const genreLinks = popularGenres.map((g) => `<li><a href="/genre/${genreSlug(g)}/">${esc(g)}</a></li>`).join("");
   return `<footer><div class="container footer-grid">
     <div>${logo()}<p class="footer-desc">${esc(SITE.description)}</p>
-      <a class="icon-btn" href="mailto:halo@example.com" aria-label="Email">✉</a></div>
+      <a class="icon-btn" href="mailto:halo@example.com" aria-label="Email">${ICON.mail}</a></div>
     <div><h4>Jelajah</h4><ul>
       <li><a href="/">Home</a></li><li><a href="/anime/">Anime List</a></li>
       <li><a href="/jadwal-rilis-anime/">Jadwal Rilis</a></li>
@@ -165,7 +193,7 @@ function footer() {
     <span>© ${new Date().getFullYear()} ${esc(SITE.name)}. Seluruh hak cipta anime milik pemilik lisensi masing-masing.</span>
     <span>Video diputar dari YouTube resmi Muse Indonesia &amp; Ani-One Indonesia. Poster &amp; judul dari MyAnimeList.</span>
   </div></footer>
-  <button class="back-top" id="back-top" aria-label="Kembali ke atas">↑</button>`;
+  <button class="back-top" id="back-top" aria-label="Kembali ke atas">${icon("arrow-up")}</button>`;
 }
 
 function layout({ title, description, active, main, extraScripts = "" }) {
@@ -211,7 +239,7 @@ function catalogCard(a) {
     <span class="badge badge-status">${esc(a.status)}</span>
     <span class="badge badge-type">${esc(a.type)}</span>
     <span class="badge badge-type-dark">${esc(a.type)}</span>
-    <span class="badge badge-score">★ ${a.rating.toFixed(2)}</span></div>
+    <span class="badge badge-score">${icon("star")}${a.rating.toFixed(2)}</span></div>
     <h3 class="card-title">${esc(a.title)}</h3><p class="card-year">${a.year}</p></a></article>`;
 }
 function railCard(a, rank) {
@@ -219,7 +247,7 @@ function railCard(a, rank) {
     ${posterImg(a)}
     ${rank ? `<span class="badge badge-rank">#${rank}</span>` : ""}
     <span class="badge badge-type">${esc(a.type)}</span>
-    <span class="badge badge-score">★ ${a.rating.toFixed(1)}</span></div>
+    <span class="badge badge-score">${icon("star")}${a.rating.toFixed(1)}</span></div>
     <h3 class="card-title">${esc(a.title)}</h3><p class="card-year">${a.year}</p></a></article>`;
 }
 function episodeList(a, current) {
@@ -229,7 +257,7 @@ function episodeList(a, current) {
     <span>Episode ${e.number}${e.number === current ? ' <span class="now-playing">· Sedang diputar</span>' : ""}</span>
     <span class="ep-date">${fmtDate(e.date)}</span></a></li>`).join("");
   return `<div class="episode-head"><h2>Daftar Episode (${a.episodes.length})</h2>
-    <button class="btn" id="episode-sort">⇅ Terbaru dulu</button></div>
+    <button class="btn" id="episode-sort">${icon("sort")}Terbaru dulu</button></div>
     <ul class="episode-list" id="episode-list">${rows}</ul>`;
 }
 const episodesScript = (a, current) => jsonScript("episodes-data", { slug: a.slug, current: current ?? null, episodes: a.episodes });
@@ -245,34 +273,34 @@ function homePage() {
         <p class="hero-genres">${a.genres.map((g) => `<a href="/genre/${genreSlug(g)}/">${esc(g)}</a>`).join(" · ")}</p>
         <p class="hero-synopsis">${esc(a.synopsis)}</p>
         <div class="hero-meta"><span class="hero-chip"><b>Status</b> ${esc(a.status)}</span><span class="hero-chip"><b>Type</b> ${esc(a.type)}</span>
-        <span class="hero-chip star">★ ${a.rating.toFixed(2)}</span></div>
-        <div class="hero-cta"><a class="btn btn-green hero-btn" href="${epUrl(a, latestEp(a).number)}">▶ Nonton Episode Terbaru</a>
+        <span class="hero-chip star">${icon("star")}${a.rating.toFixed(2)}</span></div>
+        <div class="hero-cta"><a class="btn btn-green hero-btn" href="${epUrl(a, latestEp(a).number)}">${ICON.play} Nonton Episode Terbaru</a>
         <a class="btn hero-btn hero-btn-ghost" href="${detailUrl(a)}">Detail Anime</a></div>
       </div>
     </div></section>`).join("");
   const main = `
   <div class="hero">${slides}
-    <button class="hero-arrow hero-prev" id="hero-prev" aria-label="Sebelumnya">‹</button>
-    <button class="hero-arrow hero-next" id="hero-next" aria-label="Berikutnya">›</button>
+    <button class="hero-arrow hero-prev" id="hero-prev" aria-label="Sebelumnya">${icon("chevron-left")}</button>
+    <button class="hero-arrow hero-next" id="hero-next" aria-label="Berikutnya">${icon("chevron-right")}</button>
     <div class="hero-dots" id="hero-dots"></div>
   </div>
   <section class="section">
     <div class="section-head"><h2 class="section-title">Update Terbaru</h2></div>
     <div class="grid-updates" id="updates-grid">${updates.slice(0, 15).map(updateCard).join("")}</div>
-    <div class="pagination"><a class="btn disabled" href="#" id="updates-prev">← Sebelumnya</a>
+    <div class="pagination"><a class="btn disabled" href="#" id="updates-prev">${icon("arrow-left")}Sebelumnya</a>
       <span id="updates-info">1 / ${Math.max(1, Math.ceil(updates.length / 15))}</span>
-      <a class="btn" href="#" id="updates-next">Selanjutnya →</a></div>
+      <a class="btn" href="#" id="updates-next">Selanjutnya${icon("arrow-right")}</a></div>
   </section>
   <section class="section">
     <div class="section-head"><h2 class="section-title">Trending Anime Hari Ini</h2></div>
     <div class="rail-wrap"><div class="rail" id="rail-trending">${trending.slice(0, 12).map((a, i) => railCard(a, i + 1)).join("")}</div>
-    <button class="rail-arrow" data-rail-next="rail-trending" aria-label="Geser">›</button></div>
+    <button class="rail-arrow" data-rail-next="rail-trending" aria-label="Geser">${icon("chevron-right")}</button></div>
   </section>
   <section class="section">
     <div class="section-head"><h2 class="section-title">Sedang Tayang (Ongoing)</h2>
       <a class="btn btn-outline-green" href="/jadwal-rilis-anime/">LIHAT JADWAL</a></div>
     <div class="rail-wrap"><div class="rail" id="rail-ongoing">${ongoing.map((a) => railCard(a)).join("")}</div>
-    <button class="rail-arrow" data-rail-next="rail-ongoing" aria-label="Geser">›</button></div>
+    <button class="rail-arrow" data-rail-next="rail-ongoing" aria-label="Geser">${icon("chevron-right")}</button></div>
   </section>`;
   return layout({ title: "Nonton Anime Subtitle Indonesia", active: "home", main, extraScripts: jsonScript("updates-data", updates) });
 }
@@ -300,8 +328,8 @@ function catalogPage() {
     <button class="btn btn-outline-red" id="reset-filter" type="button">Reset Filter</button>
   </form>
   <div class="grid-catalog" id="catalog-grid">${ANIME.slice().sort((x, y) => x.title.localeCompare(y.title)).slice(0, 24).map(catalogCard).join("")}</div>
-  <div class="pagination"><a class="btn disabled" href="#" id="catalog-prev">← Sebelumnya</a>
-    <span id="catalog-info">1 / 1</span><a class="btn disabled" href="#" id="catalog-next">Selanjutnya →</a></div>`;
+  <div class="pagination"><a class="btn disabled" href="#" id="catalog-prev">${icon("arrow-left")}Sebelumnya</a>
+    <span id="catalog-info">1 / 1</span><a class="btn disabled" href="#" id="catalog-next">Selanjutnya${icon("arrow-right")}</a></div>`;
   return layout({ title: "Daftar Anime", active: "list", main, extraScripts: jsonScript("catalog-data", catalogData) });
 }
 
@@ -338,7 +366,7 @@ function detailPage(a) {
     ["Tayang", a.scheduleDay ? `${a.scheduleDay} ${a.scheduleTime} WIB` : "—"],
     ["Update Terakhir", fmtDate(latest.date)], ["Channel Sumber", a.channel]
   ].map(([k, v]) => `<div class="info-row"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")
-    + (a.malUrl ? `<div class="info-row"><dt>MyAnimeList</dt><dd><a href="${esc(a.malUrl)}" target="_blank" rel="noopener">Lihat di MAL ↗</a></dd></div>` : "");
+    + (a.malUrl ? `<div class="info-row"><dt>MyAnimeList</dt><dd><a href="${esc(a.malUrl)}" target="_blank" rel="noopener">Lihat di MAL${icon("arrow-up-right")}</a></dd></div>` : "");
   const main = `
   <div class="detail-banner"><img src="${esc(posterOf(a))}" alt="" onerror="this.onerror=null;this.src='${thumb(posterId(a))}'"></div>
   <div class="detail-head">
@@ -347,16 +375,16 @@ function detailPage(a) {
         <span class="badge badge-type-green">${esc(a.type)}</span>
         <span class="badge badge-status-dark">${esc(a.status)}</span></div>
       <div class="poster-actions">
-        <button class="btn" data-bookmark="${a.slug}">☆ Bookmark</button>
-        <button class="btn" data-share>↗ Share</button>
+        <button class="btn" data-bookmark="${a.slug}">${ICON.bookmark} Bookmark</button>
+        <button class="btn" data-share>${icon("arrow-up-right")}Share</button>
       </div>
     </div>
     <div class="detail-main">
-      <nav class="breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/anime/">Anime</a><span class="sep">›</span>${esc(a.title)}</nav>
+      <nav class="breadcrumb"><a href="/">Home</a>${crumbSep}<a href="/anime/">Anime</a>${crumbSep}${esc(a.title)}</nav>
       <h1 class="page-title">${esc(a.title)}</h1>
       <div class="rating-block"><span class="rating-big">${a.rating.toFixed(2)} <span>/10</span></span>
         <div class="rating-bar"><i style="width:${Math.round(a.rating * 10)}%"></i></div>
-        <span class="star">★</span></div>
+        <span class="star">${icon("star")}</span></div>
       <div class="genre-pills">${a.genres.map((g) => `<a class="pill" href="/genre/${genreSlug(g)}/">${esc(g)}</a>`).join("")}</div>
     </div>
   </div>
@@ -364,7 +392,7 @@ function detailPage(a) {
   <div class="notice-green">Episode anime ini diputar langsung dari kanal YouTube resmi <b>${esc(a.channel)}</b> melalui embed. Ketersediaan mengikuti lisensi dan kebijakan channel sumber.</div>
   <section><h2>Sinopsis</h2><p>${esc(a.synopsis)}</p></section>
   <div class="watch-actions">
-    <a class="btn btn-green" href="${epUrl(a, first.number)}">▶ Nonton Episode ${pad2(first.number)}</a>
+    <a class="btn btn-green" href="${epUrl(a, first.number)}">${ICON.play} Nonton Episode ${pad2(first.number)}</a>
     <a class="btn" href="${epUrl(a, latest.number)}">Episode Terbaru: ${pad2(latest.number)}</a>
   </div>
   ${episodeList(a, null)}`;
@@ -377,24 +405,24 @@ function episodePage(a, e) {
   const prev = sorted[idx - 1], latest = latestEp(a);
   const isLatest = e.number === latest.number;
   const main = `
-  <nav class="breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/anime/">Anime</a><span class="sep">›</span>
-    <a href="${detailUrl(a)}">${esc(a.title)}</a><span class="sep">›</span>Episode ${e.number}</nav>
+  <nav class="breadcrumb"><a href="/">Home</a>${crumbSep}<a href="/anime/">Anime</a>${crumbSep}
+    <a href="${detailUrl(a)}">${esc(a.title)}</a>${crumbSep}Episode ${e.number}</nav>
   <h1 class="page-title">${esc(a.title)} Episode ${pad2(e.number)} Subtitle Indonesia</h1>
   <p class="page-sub">Diputar dari kanal YouTube resmi ${esc(a.channel)} · ${fmtDate(e.date)}</p>
   <div class="player" id="player" data-youtube-id="${e.youtubeId}">
     <img src="${thumb(e.youtubeId)}" alt="${esc(a.title)} Episode ${e.number}">
     <div class="player-overlay">
-      <button class="play-btn" id="play-btn" aria-label="Putar episode">▶</button>
+      <button class="play-btn" id="play-btn" aria-label="Putar episode">${svgIcon('<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',26)}</button>
       <div>Klik untuk memuat player YouTube resmi ${esc(a.channel)}</div>
     </div>
   </div>
   <div class="server-row"><span style="color:var(--muted);font-weight:700">Server:</span>
     <span class="server-pill active">${esc(a.channel)}</span>
-    <a class="server-pill" href="https://www.youtube.com/watch?v=${e.youtubeId}" target="_blank" rel="noopener">Tonton di YouTube ↗</a></div>
+    <a class="server-pill" href="https://www.youtube.com/watch?v=${e.youtubeId}" target="_blank" rel="noopener">Tonton di YouTube${icon("arrow-up-right")}</a></div>
   <div class="ep-nav">
-    ${prev ? `<a class="btn" href="${epUrl(a, prev.number)}">← Episode Sebelumnya</a>` : `<span class="btn disabled">← Episode Sebelumnya</span>`}
+    ${prev ? `<a class="btn" href="${epUrl(a, prev.number)}">${icon("arrow-left")}Episode Sebelumnya</a>` : `<span class="btn disabled">${icon("arrow-left")}Episode Sebelumnya</span>`}
     <a class="btn btn-green" href="${detailUrl(a)}">Semua Episode</a>
-    ${isLatest ? `<span class="btn disabled next">Episode Terbaru →</span>` : `<a class="btn next" href="${epUrl(a, latest.number)}">Episode Terbaru →</a>`}
+    ${isLatest ? `<span class="btn disabled next">Episode Terbaru${icon("arrow-right")}</span>` : `<a class="btn next" href="${epUrl(a, latest.number)}">Episode Terbaru${icon("arrow-right")}</a>`}
   </div>
   <div class="note-box">Catatan: video diputar melalui embed resmi YouTube ${esc(a.channel)}. Jika player tidak dapat dimuat (pembatasan wilayah/lisensi), gunakan tombol “Tonton di YouTube” di atas.</div>
   <div class="mini-anime">
@@ -431,7 +459,7 @@ function schedulePage() {
 }
 
 function genreIndexPage() {
-  const main = `<nav class="breadcrumb"><a href="/">Home</a><span class="sep">›</span>Genre</nav>
+  const main = `<nav class="breadcrumb"><a href="/">Home</a>${crumbSep}Genre</nav>
     <h1 class="page-title">Semua Genre</h1><p class="page-sub">Pilih genre untuk melihat daftar animenya.</p>
     <div class="genre-index">${allGenres.map((g) => `<a href="/genre/${genreSlug(g)}/">${esc(g)} <span class="count">(${genreCount(g)})</span></a>`).join("")}</div>`;
   return layout({ title: "Semua Genre", active: "list", main });
@@ -439,12 +467,12 @@ function genreIndexPage() {
 function genrePage(g) {
   const list = ANIME.filter((a) => a.genres.includes(g));
   const subset = catalogData.filter((a) => a.genres.includes(g));
-  const main = `<nav class="breadcrumb"><a href="/">Home</a><span class="sep">›</span><a href="/genre/">Genre</a><span class="sep">›</span>${esc(g)}</nav>
+  const main = `<nav class="breadcrumb"><a href="/">Home</a>${crumbSep}<a href="/genre/">Genre</a>${crumbSep}${esc(g)}</nav>
     <h1 class="page-title">Genre ${esc(g)}</h1>
     <p class="page-sub">${list.length} anime ditemukan</p>
     <div class="grid-catalog" id="genre-grid">${list.slice(0, 24).map(catalogCard).join("")}</div>
-    <div class="pagination"><a class="btn disabled" href="#" id="genre-prev">← Sebelumnya</a>
-      <span id="genre-info">1 / 1</span><a class="btn disabled" href="#" id="genre-next">Selanjutnya →</a></div>`;
+    <div class="pagination"><a class="btn disabled" href="#" id="genre-prev">${icon("arrow-left")}Sebelumnya</a>
+      <span id="genre-info">1 / 1</span><a class="btn disabled" href="#" id="genre-next">Selanjutnya${icon("arrow-right")}</a></div>`;
   return layout({ title: `Genre ${g}`, active: "list", main, extraScripts: jsonScript("genre-data", subset) });
 }
 
@@ -455,8 +483,8 @@ function searchPage() {
       <input type="search" name="s" id="search-input" placeholder="Cari anime..." aria-label="Cari anime">
       <button class="btn btn-green" type="submit">Cari</button></form>
     <div class="grid-catalog" id="search-grid"></div>
-    <div class="pagination"><a class="btn disabled" href="#" id="search-prev">← Sebelumnya</a>
-      <span id="search-info">1 / 1</span><a class="btn disabled" href="#" id="search-next">Selanjutnya →</a></div>`;
+    <div class="pagination"><a class="btn disabled" href="#" id="search-prev">${icon("arrow-left")}Sebelumnya</a>
+      <span id="search-info">1 / 1</span><a class="btn disabled" href="#" id="search-next">Selanjutnya${icon("arrow-right")}</a></div>`;
   return layout({ title: "Pencarian Anime", active: "home", main, extraScripts: jsonScript("search-data", catalogData) });
 }
 

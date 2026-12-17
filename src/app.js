@@ -10,6 +10,14 @@
   const posterImg = (a, cls) => '<img' + (cls ? ' class="' + cls + '"' : "") + ' loading="lazy" src="' + esc(posterSrc(a)) +
     '" alt="' + esc(a.title) + '" onerror="this.onerror=null;this.src=\'' + (a.fallback || thumb(a.youtubeId)) + '\'">';
   const pad2 = (n) => String(n).padStart(2, "0");
+  // Ikon inline orisinal (duplikat kecil helper build.mjs, ukuran via CSS .icon)
+  const ICON_PATHS = {
+    star: '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor" stroke="none"/>',
+    sort: '<path d="M7 4v13"/><path d="m4 14 3 3 3-3"/><path d="M17 20V7"/><path d="m14 10 3-3 3 3"/>',
+    check: '<path d="m4 12.5 5 5L20 6.5"/>'
+  };
+  const icon = (name) => '<svg class="icon icon-' + name + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICON_PATHS[name] || "") + "</svg>";
+
   const epUrl = (a, n) => "/" + a.slug + "-" + pad2(n) + "-subtitle-indonesia/";
   const readJSON = (id) => { const el = document.getElementById(id); try { return el ? JSON.parse(el.textContent) : null; } catch (e) { return null; } };
 
@@ -81,7 +89,7 @@
       '<span class="badge badge-status">' + esc(a.status) + '</span>' +
       '<span class="badge badge-type">' + esc(a.type) + '</span>' +
       '<span class="badge badge-type-dark">' + esc(a.type) + '</span>' +
-      '<span class="badge badge-score">★ ' + Number(a.rating).toFixed(2) + '</span></div>' +
+      '<span class="badge badge-score">' + icon("star") + Number(a.rating).toFixed(2) + '</span></div>' +
       '<h3 class="card-title">' + esc(a.title) + '</h3><p class="card-year">' + a.year + "</p></a></article>";
   }
 
@@ -161,7 +169,7 @@
           posterImg(a, "live-thumb") +
           '<span class="live-info"><span class="live-title">' + esc(a.title) + "</span>" +
           '<span class="live-meta">' + esc(a.type) + " · " + a.year + " · " + esc(a.status) +
-          ' · <span class="star">★ ' + Number(a.rating).toFixed(2) + "</span></span>" +
+          ' · <span class="star">' + icon("star") + Number(a.rating).toFixed(2) + "</span></span>" +
           '<span class="live-genres">' + esc((a.genres || []).join(", ")) + "</span></span></a>").join("") +
           '<a class="live-footer" href="/search/?s=' + encodeURIComponent(q) + '">Lihat semua hasil untuk “' + esc(q) + "”</a>";
       }
@@ -305,7 +313,7 @@
         '<a href="/anime/' + a.slug + '/">' + posterImg(a, "trend-thumb") + "</a>" +
         '<div class="trend-info"><a class="trend-title" href="/anime/' + a.slug + '/">' + esc(a.title) + '</a>' +
         '<div class="trend-genres">Genres: ' + esc(a.genres.join(", ")) + '</div>' +
-        '<span class="star">★ ' + Number(a.rating).toFixed(2) + "</span></div></div>").join("");
+        '<span class="star">' + icon("star") + Number(a.rating).toFixed(2) + "</span></div></div>").join("");
     }
     $$(".tabs button[data-trend]").forEach((btn) => btn.addEventListener("click", () => {
       $$(".tabs button[data-trend]").forEach((b) => b.classList.toggle("active", b === btn));
@@ -322,7 +330,7 @@
     const paint = () => {
       const on = read().includes(slug);
       bmBtn.classList.toggle("bookmarked", on);
-      bmBtn.textContent = on ? "★ Tersimpan" : "☆ Bookmark";
+      bmBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (on ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg> ' + (on ? "Tersimpan" : "Bookmark");
     };
     bmBtn.addEventListener("click", () => {
       let list = read();
@@ -335,7 +343,7 @@
   const shareBtn = $("[data-share]");
   if (shareBtn) shareBtn.addEventListener("click", async () => {
     const data = { title: document.title, url: location.href };
-    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); shareBtn.textContent = "✓ Link Tersalin"; } } catch (e) {}
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); shareBtn.innerHTML = icon("check") + "Link Tersalin"; } } catch (e) {}
   });
 
   /* ---------- Sortir daftar episode ---------- */
@@ -354,7 +362,7 @@
           (active ? ' <span class="now-playing">· Sedang diputar</span>' : "") + '</span>' +
           '<span class="ep-date">' + fmtDate(e.date) + "</span></a></li>";
       }).join("");
-      if (sortBtn) sortBtn.textContent = desc ? "⇅ Terbaru dulu" : "⇅ Terlama dulu";
+      if (sortBtn) sortBtn.innerHTML = icon("sort") + (desc ? "Terbaru dulu" : "Terlama dulu");
     }
     if (sortBtn) sortBtn.addEventListener("click", () => { desc = !desc; drawEps(); });
     drawEps();
